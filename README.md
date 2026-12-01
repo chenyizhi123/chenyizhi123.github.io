@@ -18,7 +18,7 @@ No video playback, scroll reveals, external fonts, analytics, or tracking. Diagr
 - GeoAlign — CoRL 2026, accepted; first author.
 - HierKick — Robotica, accepted; first author. No issue, volume, DOI, or publication date is inferred.
 - UniLab — CoRL 2026, accepted; co-author.
-- P³ — AAAI, under review; co-author. Conference year unspecified.
+- P³ — AAAI 2027 (AAAI-27 Main Technical Track), accepted (at least poster; oral presentation still under consideration); co-author (confirmed by author on December 1, 2026).
 - GLAD — RA-L, accepted; co-author (confirmed by author on October 5, 2026).
 - A2CF, DAAC, MAKP — ICRA 2026; co-author.
 
@@ -47,6 +47,7 @@ The decorative opening mosaic contains four real robot platforms: Booster T1, Un
 
 ## News dates
 
+- P³ — AAAI 2027 Main Technical Track accepted, reported by the author on December 1, 2026 (at least poster; oral presentation still under consideration).
 - GLAD — RA-L accepted, reported by the author on October 5, 2026. This is the announcement date; the precise acceptance date is not inferred.
 - GeoAlign and UniLab — CoRL 2026 accepted September 5, 2026, confirmed by the author.
 - HierKick — Robotica accepted September 3, 2026, confirmed by the author.
