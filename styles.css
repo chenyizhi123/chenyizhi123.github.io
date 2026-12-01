@@ -192,6 +192,11 @@ img, video { display: block; max-width: 100%; }
   margin-top: 16px; font-size: 14.5px; line-height: 1.8; color: var(--ink-secondary);
 }
 .hero-bio strong { color: var(--ink); font-weight: 600; }
+.hero-bio a {
+  color: var(--bronze); font-weight: 600;
+  text-decoration: underline; text-decoration-color: var(--bronze-border); text-underline-offset: 3px;
+}
+.hero-bio a:hover { text-decoration-color: var(--bronze); }
 
 .focus-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
 .focus-tags span {
