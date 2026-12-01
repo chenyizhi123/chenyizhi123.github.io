@@ -146,5 +146,43 @@
     "spec": "figures/specs/makp-overview.json",
     "license_name": "Original site artwork; source abstract attributed.",
     "visually_verified": true
+  },
+  {
+    "paper": "bejepa",
+    "file": "assets/architecture/bejepa.png",
+    "paper_url": "https://arxiv.org/abs/2610.23127",
+    "source_url": "https://arxiv.org/html/2610.23127v1/Teaser.png",
+    "figure_id": "S0.F1",
+    "caption": "Figure 1: BeJEPA: a goal-conditioned Behavior World Model for humanoid control. Left: our goal is to jointly control world position, heading, and whole-body posture. Center: Dynamic and Successor learn physical consequences and long-term behavior in a shared latent space through unsupervised RL. Right: the Dynamic Predictor refines actions online.",
+    "width": 1693,
+    "height": 721,
+    "license": [
+      {
+        "text": "view license",
+        "url": "http://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "type": "method_architecture",
+    "visually_verified": true,
+    "license_name": "CC BY-SA 4.0 (paper license)"
+  },
+  {
+    "paper": "partigen",
+    "file": "assets/architecture/partigen.png",
+    "paper_url": "https://arxiv.org/abs/2610.13373",
+    "source_url": "https://arxiv.org/html/2610.13373v3/structure.png",
+    "figure_id": "S3.F2",
+    "caption": "Figure 2: Architecture and training of the PartiGen motion generator: (a) Stage 1 BP-MVAE Training, (b) Stage 2 DA-LDM Training, (c) Endpoint Selection, and (d) Multi-Part Instructions.",
+    "width": 1524,
+    "height": 842,
+    "license": [
+      {
+        "text": "view license",
+        "url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      }
+    ],
+    "type": "method_architecture",
+    "visually_verified": true,
+    "license_name": "arXiv perpetual non-exclusive license"
   }
 ]
