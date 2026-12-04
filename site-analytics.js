@@ -24,7 +24,6 @@
     footer: '页脚',
     other: '其他位置',
   };
-  const exposed = new Set();
 
   function resourceFor(link) {
     const path = link.pathname.replace(/\/+$/, '');
@@ -41,19 +40,6 @@
     return 'other';
   }
 
-  function trackResource(eventType, data) {
-    const action = eventType === 'resource_click' ? '点击' : '曝光';
-    const name = `${action} · ${resourceLabels[data.resource]} · ${pageLabel} ${placementLabels[data.placement]}`;
-    tracker.track(name, { ...data, event_type: eventType });
-  }
-
-  function recordExposure(data) {
-    const key = data.resource + ':' + data.placement;
-    if (exposed.has(key)) return;
-    exposed.add(key);
-    trackResource('resource_exposure', data);
-  }
-
   function recordLinkClick(event) {
     if (event.defaultPrevented || (event.type === 'auxclick' && event.button !== 1)) return;
     const link = event.target?.closest?.('a[href]');
@@ -62,9 +48,8 @@
     const resource = resourceFor(link);
     const placement = placementFor(link);
     if (resource) {
-      const data = { page, resource, placement };
-      recordExposure(data);
-      trackResource('resource_click', data);
+      const name = `点击 · ${resourceLabels[resource]} · ${pageLabel} ${placementLabels[placement]}`;
+      tracker.track(name, { page, resource, placement, event_type: 'resource_click' });
     } else if (page === 'homepage' && link.hostname === location.hostname &&
                link.pathname.replace(/\/+$/, '') === projectPath) {
       tracker.track(`点击 · Zeta-0 项目页 · 主页 ${placementLabels[placement]}`, {
@@ -76,37 +61,6 @@
 
   document.addEventListener('click', recordLinkClick);
   document.addEventListener('auxclick', recordLinkClick);
-
-  if ('IntersectionObserver' in window) {
-    const resourceLinks = Array.from(document.querySelectorAll('a[href]'))
-      .filter(resourceFor);
-    const observer = new IntersectionObserver(entries => {
-      if (document.hidden) return;
-      for (const entry of entries) {
-        if (!entry.isIntersecting || entry.intersectionRatio < 0.5) continue;
-        const resource = resourceFor(entry.target);
-        if (resource) {
-          recordExposure({ page, resource, placement: placementFor(entry.target) });
-        }
-        observer.unobserve(entry.target);
-      }
-    }, { threshold: 0.5 });
-
-    function observeVisiblePage() {
-      if (document.hidden) {
-        observer.disconnect();
-        return;
-      }
-      for (const link of resourceLinks) {
-        if (!exposed.has(resourceFor(link) + ':' + placementFor(link))) {
-          observer.observe(link);
-        }
-      }
-    }
-
-    document.addEventListener('visibilitychange', observeVisiblePage);
-    observeVisiblePage();
-  }
 
   const copyBibtex = document.querySelector('#copyBibtexBtn');
   if (copyBibtex) {
