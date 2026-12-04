@@ -9,6 +9,21 @@
     ['github.com/chenyizhi123/zeta0', 'code'],
     ['huggingface.co/datasets/sii-yizhi/zeta0-real-dataset', 'dataset'],
   ]);
+  const pageLabel = page === 'project' ? 'Zeta-0' : '主页';
+  const resourceLabels = {
+    paper: 'arXiv 论文',
+    code: 'GitHub 代码',
+    dataset: 'HF 数据集',
+  };
+  const placementLabels = {
+    showcase: '演示区',
+    news: '新闻栏',
+    publication: '论文卡片',
+    navigation: '导航栏',
+    hero: '首屏',
+    footer: '页脚',
+    other: '其他位置',
+  };
   const exposed = new Set();
 
   function resourceFor(link) {
@@ -26,11 +41,17 @@
     return 'other';
   }
 
+  function trackResource(eventType, data) {
+    const action = eventType === 'resource_click' ? '点击' : '曝光';
+    const name = `${action} · ${resourceLabels[data.resource]} · ${pageLabel} ${placementLabels[data.placement]}`;
+    tracker.track(name, { ...data, event_type: eventType });
+  }
+
   function recordExposure(data) {
     const key = data.resource + ':' + data.placement;
     if (exposed.has(key)) return;
     exposed.add(key);
-    tracker.track('resource_exposure', data);
+    trackResource('resource_exposure', data);
   }
 
   function recordLinkClick(event) {
@@ -43,10 +64,13 @@
     if (resource) {
       const data = { page, resource, placement };
       recordExposure(data);
-      tracker.track('resource_click', data);
+      trackResource('resource_click', data);
     } else if (page === 'homepage' && link.hostname === location.hostname &&
                link.pathname.replace(/\/+$/, '') === projectPath) {
-      tracker.track('project_link_click', { placement });
+      tracker.track(`点击 · Zeta-0 项目页 · 主页 ${placementLabels[placement]}`, {
+        placement,
+        event_type: 'project_link_click',
+      });
     }
   }
 
@@ -89,7 +113,7 @@
     const copyObserver = new MutationObserver(changes => {
       if (copyBibtex.classList.contains('copied') &&
           changes.some(change => !change.oldValue?.split(/\s+/).includes('copied'))) {
-        tracker.track('bibtex_copy');
+        tracker.track('复制 · BibTeX · Zeta-0', { event_type: 'bibtex_copy' });
       }
     });
     copyObserver.observe(copyBibtex, { attributes: true, attributeFilter: ['class'], attributeOldValue: true });
