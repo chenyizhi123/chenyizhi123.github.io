@@ -4,6 +4,80 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
+
+  const publicationNames = {
+    zeta0: 'Zeta-0',
+    geoalign: 'GeoAlign',
+    hierkick: 'HierKick',
+    unilab: 'UniLab',
+    glad: 'GLAD',
+    p3: 'P³',
+    bejepa: 'BeJEPA',
+    partigen: 'PartiGen',
+    a2cf: 'A2CF',
+    daac: 'DAAC',
+    makp: 'MAKP',
+  };
+  const sectionLabels = {
+    '#about': '关于我',
+    '#news': '最新动态',
+    '#research': '研究成果',
+    '#platforms': '机器人平台',
+    '#projects': '系统项目',
+    '#contact': '联系方式',
+    '#wechat': '微信入口',
+  };
+  const mediaLabels = { video: '演示视频', diagram: '方法图', photo: '真机照片' };
+
+  function trackHomeAction(action, eventType, data = {}) {
+    window.umami?.track(`${action} · 主页`, { page: 'homepage', event_type: eventType, ...data });
+  }
+
+  function trackHomeLink(event) {
+    if (event.defaultPrevented || (event.type === 'auxclick' && event.button !== 1)) return;
+    const link = event.target?.closest?.('a[href]');
+    if (!link) return;
+
+    const { hostname, pathname, hash, protocol } = link;
+    if (hostname === 'scholar.google.com' && pathname === '/citations') {
+      return trackHomeAction('点击 · Google Scholar', 'homepage_scholar_click');
+    }
+    if (hostname === 'github.com' && pathname.replace(/\/+$/, '').toLowerCase() === '/chenyizhi123') {
+      return trackHomeAction('点击 · GitHub 个人主页', 'homepage_github_click');
+    }
+    if (protocol === 'mailto:') {
+      return trackHomeAction('点击 · 联系邮箱', 'homepage_email_link_click');
+    }
+    if (link.closest('#wechat') && link.hasAttribute('download')) {
+      return trackHomeAction('下载 · 微信二维码', 'homepage_wechat_qr_download');
+    }
+
+    const card = link.closest('.pub-card');
+    const paper = publicationNames[card?.id];
+    if (paper && card.id !== 'zeta0' && link.matches('.pub-title a, .pub-links a')) {
+      const kind = link.classList.contains('plink-accent') ? '项目页'
+        : hostname === 'github.com' ? '代码'
+        : hostname === 'arxiv.org' || hostname === 'doi.org' ? '论文'
+        : '相关链接';
+      return trackHomeAction(`点击 · ${paper} ${kind}`, 'homepage_publication_link', { paper, kind });
+    }
+
+    if (link.id === 'reelProjectLink' && pathname.replace(/\/+$/, '') !== '/zeta0-project') {
+      const label = REEL_CLIPS[reelIdx].analyticsLabel;
+      return trackHomeAction(`点击 · ${label} 项目页`, 'homepage_demo_project', { demo: label });
+    }
+
+    if (hostname === location.hostname && pathname === location.pathname && hash) {
+      const section = sectionLabels[hash];
+      const paperCard = publicationNames[hash.slice(1)];
+      if (section) return trackHomeAction(`点击 · ${section}`, 'homepage_section_click', { section });
+      if (paperCard) return trackHomeAction(`打开 · ${paperCard} 论文卡片`, 'homepage_publication_navigation', { paper: paperCard });
+    }
+  }
+
+  document.addEventListener('click', trackHomeLink);
+  document.addEventListener('auxclick', trackHomeLink);
+
   // Year
   const yearEl = $('#year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -24,7 +98,10 @@
     btn.addEventListener('click', () => {
       const addr = btn.dataset.copyEmail;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(addr).then(() => showToast(`Copied ${addr}`)).catch(() => showToast(addr));
+        navigator.clipboard.writeText(addr).then(() => {
+          showToast(`Copied ${addr}`);
+          trackHomeAction('复制 · 联系邮箱', 'homepage_email_copy');
+        }).catch(() => showToast(addr));
       } else {
         showToast(addr);
       }
@@ -70,6 +147,7 @@
     {
       src: 'assets/videos/zeta0_tidy_720p.mp4',
       poster: 'assets/videos/zeta0_tidy_poster.jpg',
+      analyticsLabel: 'Zeta-0 场景整理',
       badge: 'ζ₀ · Unitree G1 Autonomous Rollout',
       caption: 'Continuous 5-stage scene tidying on a physical Unitree G1 with joint scene-and-body foresight.',
       link: 'https://chenyizhi123.github.io/zeta0-project/',
@@ -78,6 +156,7 @@
     {
       src: 'assets/videos/zeta0_hair_720p.mp4',
       poster: 'assets/videos/zeta0_hair_poster.jpg',
+      analyticsLabel: 'Zeta-0 吹头发',
       badge: 'ζ₀ · Human-Robot Interaction (G1)',
       caption: 'Closed-loop hair drying near a person with sustained dual-arm coordination (10/10 trials).',
       link: 'https://chenyizhi123.github.io/zeta0-project/',
@@ -86,6 +165,7 @@
     {
       src: 'assets/videos/zeta0_sim_720p.mp4',
       poster: 'assets/videos/zeta0_sim_poster.jpg',
+      analyticsLabel: 'Zeta-0 七任务仿真',
       badge: 'ζ₀ · HumanoidArena 7-Task Policy',
       caption: 'One shared World Action Model achieves 79.5% mean success across all seven HumanoidArena tasks.',
       link: 'https://chenyizhi123.github.io/zeta0-project/',
@@ -94,6 +174,7 @@
     {
       src: 'assets/geoalign-real-robot.mp4',
       poster: 'assets/geoalign-real-robot.jpg',
+      analyticsLabel: 'GeoAlign 真机演示',
       badge: 'GeoAlign · ALOHA (CoRL 2026)',
       caption: 'State-guided spatial alignment brings fine-grained 3D geometry into real-world VLA manipulation.',
       link: 'https://chenyizhi123.github.io/geoalign-project/',
@@ -102,6 +183,7 @@
     {
       src: 'assets/unilab-sharpa.mp4',
       poster: 'assets/unilab-sharpa.jpg',
+      analyticsLabel: 'UniLab 训练演示',
       badge: 'UniLab · Heterogeneous RL (CoRL 2026)',
       caption: 'Decoupling CPU physics simulation and GPU policy learning for scalable cross-platform robot RL.',
       link: 'https://unilabsim.github.io/',
@@ -159,6 +241,8 @@
       btn.addEventListener('click', () => {
         reelUserPaused = false;
         loadReelClip(Number(btn.dataset.reelIdx), true);
+        const demo = REEL_CLIPS[reelIdx].analyticsLabel;
+        trackHomeAction(`选择演示 · ${demo}`, 'homepage_demo_select', { demo });
       });
     });
 
@@ -176,7 +260,8 @@
     reelVideo.addEventListener('pause', syncReelIcon);
 
     const toggleReel = () => {
-      if (reelVideo.paused) {
+      const paused = reelVideo.paused;
+      if (paused) {
         reelUserPaused = false;
         reelVideo.play().catch(() => {});
       } else {
@@ -184,6 +269,8 @@
         reelVideo.pause();
       }
       syncReelIcon();
+      const demo = REEL_CLIPS[reelIdx].analyticsLabel;
+      trackHomeAction(`${paused ? '点击播放' : '点击暂停'} · ${demo}`, 'homepage_demo_control', { demo });
     };
 
     if (reelPlayPause) {
@@ -211,6 +298,9 @@
         e.preventDefault();
         e.stopPropagation();
         const target = btn.dataset.switch;
+        const paper = publicationNames[box.closest('.pub-card')?.id];
+        const media = mediaLabels[target];
+        if (paper && media) trackHomeAction(`切换 · ${paper} ${media}`, 'homepage_publication_media', { paper, media });
         btns.forEach((b) => b.classList.toggle('active', b === btn));
         panes.forEach((pane) => {
           const isActive = pane.dataset.pane === target;
@@ -436,6 +526,13 @@
         original.href = link.href;
         dialog.showModal();
         resetZoom();
+        const paper = publicationNames[link.closest('.pub-card')?.id];
+        if (link.closest('#wechat')) {
+          trackHomeAction('打开 · 微信二维码', 'homepage_wechat_qr_open');
+        } else if (paper) {
+          const media = mediaLabels[link.dataset.pane] || '图片';
+          trackHomeAction(`放大 · ${paper} ${media}`, 'homepage_publication_figure', { paper, media });
+        }
       });
     });
 
