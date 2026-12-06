@@ -4,7 +4,6 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-
   const publicationNames = {
     zeta0: 'Zeta-0',
     geoalign: 'GeoAlign',
@@ -54,7 +53,7 @@
 
     const card = link.closest('.pub-card');
     const paper = publicationNames[card?.id];
-    if (paper && card.id !== 'zeta0' && link.matches('.pub-title a, .pub-links a')) {
+    if (paper && card.id !== 'zeta0' && link.matches('.pub-title a, .pub-links a, .row-title a, .row-links a')) {
       const kind = link.classList.contains('plink-accent') ? '项目页'
         : hostname === 'github.com' ? '代码'
         : hostname === 'arxiv.org' || hostname === 'doi.org' ? '论文'
@@ -109,8 +108,30 @@
   });
 
   // ------------------------------------------------------------------------
-  // 1. Scroll-spy Top Navigation
+  // 1. Mobile Navigation Drawer + Scroll-spy Top Navigation
   // ------------------------------------------------------------------------
+  const mobileBtn = $('#mobileMenuBtn');
+  const mobileNav = $('#mobileNav');
+  function closeMobileMenu() {
+    if (!mobileBtn || !mobileNav) return;
+    mobileNav.hidden = true;
+    mobileBtn.setAttribute('aria-expanded', 'false');
+  }
+  if (mobileBtn && mobileNav) {
+    mobileBtn.addEventListener('click', () => {
+      const nextOpen = mobileNav.hidden;
+      mobileNav.hidden = !nextOpen;
+      mobileBtn.setAttribute('aria-expanded', String(nextOpen));
+    });
+    $$('a', mobileNav).forEach((a) => a.addEventListener('click', closeMobileMenu));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mobileNav.hidden) closeMobileMenu();
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 820 && !mobileNav.hidden) closeMobileMenu();
+    });
+  }
+
   const navLinks = $$('.nav-links a');
   const sections = navLinks.map((a) => $(a.getAttribute('href'))).filter(Boolean);
   let scrollQueued = false;
@@ -148,46 +169,46 @@
       src: 'assets/videos/zeta0_tidy_720p.mp4',
       poster: 'assets/videos/zeta0_tidy_poster.jpg',
       analyticsLabel: 'Zeta-0 场景整理',
-      badge: 'ζ₀ · Unitree G1 Autonomous Rollout',
+      badgeHtml: '&zeta;<sub>0</sub> &middot; Unitree G1 Autonomous Rollout',
       caption: 'Continuous 5-stage scene tidying on a physical Unitree G1 with joint scene-and-body foresight.',
       link: 'https://chenyizhi123.github.io/zeta0-project/',
-      linkText: 'ζ₀ Project ↗'
+      linkHtml: '&zeta;<sub>0</sub> <span class="reel-link-word">Project</span> &#8599;'
     },
     {
       src: 'assets/videos/zeta0_hair_720p.mp4',
       poster: 'assets/videos/zeta0_hair_poster.jpg',
       analyticsLabel: 'Zeta-0 吹头发',
-      badge: 'ζ₀ · Human-Robot Interaction (G1)',
+      badgeHtml: '&zeta;<sub>0</sub> &middot; Human-Robot Interaction (G1)',
       caption: 'Closed-loop hair drying near a person with sustained dual-arm coordination (10/10 trials).',
       link: 'https://chenyizhi123.github.io/zeta0-project/',
-      linkText: 'ζ₀ Project ↗'
+      linkHtml: '&zeta;<sub>0</sub> <span class="reel-link-word">Project</span> &#8599;'
     },
     {
       src: 'assets/videos/zeta0_sim_720p.mp4',
       poster: 'assets/videos/zeta0_sim_poster.jpg',
       analyticsLabel: 'Zeta-0 七任务仿真',
-      badge: 'ζ₀ · HumanoidArena 7-Task Policy',
+      badgeHtml: '&zeta;<sub>0</sub> &middot; HumanoidArena 7-Task Policy',
       caption: 'One shared World Action Model achieves 79.5% mean success across all seven HumanoidArena tasks.',
       link: 'https://chenyizhi123.github.io/zeta0-project/',
-      linkText: 'ζ₀ Project ↗'
+      linkHtml: '&zeta;<sub>0</sub> <span class="reel-link-word">Project</span> &#8599;'
     },
     {
       src: 'assets/geoalign-real-robot.mp4',
       poster: 'assets/geoalign-real-robot.jpg',
       analyticsLabel: 'GeoAlign 真机演示',
-      badge: 'GeoAlign · ALOHA (CoRL 2026)',
+      badgeHtml: 'GeoAlign &middot; ALOHA (CoRL 2026)',
       caption: 'State-guided spatial alignment brings fine-grained 3D geometry into real-world VLA manipulation.',
       link: 'https://chenyizhi123.github.io/geoalign-project/',
-      linkText: 'GeoAlign ↗'
+      linkHtml: 'GeoAlign &#8599;'
     },
     {
       src: 'assets/unilab-sharpa.mp4',
       poster: 'assets/unilab-sharpa.jpg',
       analyticsLabel: 'UniLab 训练演示',
-      badge: 'UniLab · Heterogeneous RL (CoRL 2026)',
+      badgeHtml: 'UniLab &middot; Heterogeneous RL (CoRL 2026)',
       caption: 'Decoupling CPU physics simulation and GPU policy learning for scalable cross-platform robot RL.',
       link: 'https://unilabsim.github.io/',
-      linkText: 'UniLab ↗'
+      linkHtml: 'UniLab &#8599;'
     }
   ];
 
@@ -204,9 +225,7 @@
 
   function syncReelIcon() {
     if (!reelPlayPause || !reelVideo) return;
-    const paused = reelVideo.paused;
-    $('.ic-pause', reelPlayPause).hidden = paused;
-    $('.ic-play', reelPlayPause).hidden = !paused;
+    reelPlayPause.classList.toggle('is-paused', reelVideo.paused);
   }
 
   function loadReelClip(idx, autoplay = true) {
@@ -217,11 +236,11 @@
       t.classList.toggle('active', active);
       t.setAttribute('aria-selected', String(active));
     });
-    if (reelBadgeText) reelBadgeText.textContent = clip.badge;
+    if (reelBadgeText) reelBadgeText.innerHTML = clip.badgeHtml;
     if (reelCaption) reelCaption.textContent = clip.caption;
     if (reelProjectLink) {
       reelProjectLink.href = clip.link;
-      reelProjectLink.textContent = clip.linkText;
+      reelProjectLink.innerHTML = clip.linkHtml;
     }
     if (reelProgressFill) reelProgressFill.style.width = '0%';
     if (reelVideo) {
@@ -391,7 +410,7 @@
       const count = $$('.pub-card', container).filter((c) => !c.hidden).length;
       bar.hidden = container.hidden = count === 0;
       const badge = $('.group-count', bar);
-      if (badge) badge.textContent = String(count).padStart(2, '0') + (count === 1 ? ' paper' : ' papers');
+      if (badge) badge.textContent = `${count} ${count === 1 ? 'paper' : 'papers'}`;
     });
 
     $$('[data-topic-filter]').forEach((b) => {
@@ -523,7 +542,7 @@
         img.src = link.href;
         img.alt = $('img', link)?.alt || '';
         title.textContent = link.dataset.caption || 'Figure preview';
-        original.href = link.href;
+        original.href = link.dataset.orig || link.href;
         dialog.showModal();
         resetZoom();
         const paper = publicationNames[link.closest('.pub-card')?.id];
@@ -559,9 +578,13 @@
     const entries = [
       ...navLinks.map((l) => ({ label: l.textContent.trim(), href: l.hash, kind: 'Section', keywords: l.textContent })),
       ...cards.map((c) => {
-        const a = $('.pub-title a', c);
-        const firstText = a && a.firstChild ? a.firstChild.textContent.trim() : c.id;
-        return { label: firstText, href: '#' + c.id, kind: 'Publication', keywords: c.textContent + ' ' + (c.dataset.keywords || '') };
+        const strongTitle = $('.row-title strong', c);
+        const flagshipLink = $('.pub-title a', c);
+        let label = c.id;
+        if (c.id === 'zeta0') label = 'ζ₀ (Zeta0)';
+        else if (strongTitle) label = strongTitle.textContent.replace(/:$/, '').trim();
+        else if (flagshipLink && flagshipLink.firstChild) label = flagshipLink.firstChild.textContent.trim();
+        return { label, href: '#' + c.id, kind: 'Publication', keywords: c.textContent + ' ' + (c.dataset.keywords || '') };
       })
     ];
     let prevFocus = null;
@@ -591,6 +614,7 @@
     function openCmd() {
       if (cmdDialog.open) { cmdDialog.close(); return; }
       if (dialog?.open) dialog.close();
+      closeMobileMenu();
       prevFocus = document.activeElement;
       input.value = '';
       renderCmds();

@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=14" />
-  <script src="script.js?v=14" defer></script>
+  <link rel="stylesheet" href="styles.css?v=17" />
+  <script src="script.js?v=17" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -40,22 +40,37 @@
         <a href="#about">About</a>
         <a href="#news">News</a>
         <a href="#research">Publications</a>
-        <a href="#platforms">Platforms</a>
-        <a href="#projects">Systems</a>
+        <a href="#platforms">Systems</a>
         <a href="#contact">Contact</a>
       </nav>
 
       <div class="topbar-actions">
         <button type="button" class="command-trigger" aria-label="Open quick navigation" aria-haspopup="dialog">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <span>Jump to</span>
+          <span class="cmd-label">Jump to</span>
           <kbd>&#8984;K</kbd>
         </button>
         <a class="topbar-pill" href="https://scholar.google.com/citations?user=q47_njAAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">
           Scholar <span aria-hidden="true">&#8599;</span>
         </a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg class="ic-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="ic-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+        </button>
       </div>
     </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#about">About</a>
+        <a href="#news">News</a>
+        <a href="#research">Selected Publications</a>
+        <a href="#platforms">Real-World Systems</a>
+        <a href="#contact">Contact &amp; WeChat</a>
+        <a class="mobile-nav-ext" href="https://scholar.google.com/citations?user=q47_njAAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar Profile &#8599;</a>
+      </div>
+    </nav>
   </header>
 
   <main id="main">
@@ -66,12 +81,12 @@
         <div class="hero-profile">
           <div class="profile-top">
             <a class="avatar-frame" href="#contact" aria-label="Yizhi Chen portrait">
-              <img src="avatar.jpg" width="900" height="900" alt="Yizhi Chen’s illustrated portrait" fetchpriority="high" />
+              <img src="assets/avatar-editorial.jpg" width="600" height="600" alt="Yizhi Chen’s portrait" fetchpriority="high" />
             </a>
             <div class="profile-heading">
               <div class="status-chip">
                 <span class="live-dot"></span>
-                <span>2nd-Year Direct-Track Ph.D. · Embodied AI</span>
+                <span>2nd-Year Direct-Track Ph.D. &middot; Embodied AI</span>
               </div>
               <h1 id="hero-name">Yizhi Chen</h1>
               <div class="inst-row" aria-label="Affiliations">
@@ -91,18 +106,14 @@
           </p>
 
           <p class="hero-bio">
-            Second-year direct-track Ph.D. student at Tongji University &amp; Shanghai Innovation Institute, and first author &amp; project lead of <a href="#zeta0">ζ₀ (Zeta0)</a>. My research spans <strong>embodied foundation models (VLA &amp; World Action Models)</strong>, <strong>3D spatial &amp; terrain perception</strong>, <strong>humanoid whole-body control &amp; motion generation</strong>, <strong>legged / wheel-legged perceptive locomotion</strong>, and <strong>reinforcement learning &amp; scalable training systems</strong>, with 11 papers across CoRL, AAAI, ICRA, RA-L, and Robotica. I build full-stack real-robot systems across Unitree G1, Booster T1, ALOHA, and quadruped / wheel-legged platforms—closing the loop from state estimation and low-level motion control to whole-body teleoperation and long-horizon autonomous manipulation.
+            Second-year direct-track Ph.D. student at Tongji University &amp; Shanghai Innovation Institute, and co-first author &amp; project lead of <a href="#zeta0">&zeta;<sub>0</sub> (Zeta0)</a>. My research centers on <strong>World Action Models &amp; embodied foundation policies</strong>—bridging 3D spatial and terrain perception, humanoid whole-body control, and reinforcement learning across physical Unitree G1, Booster T1, ALOHA, and legged platforms.
           </p>
 
           <div class="focus-tags" aria-label="Research directions">
-            <span>World Action Models (WAM)</span>
-            <span>Vision-Language-Action (VLA)</span>
-            <span>3D Spatial &amp; Terrain Perception</span>
+            <span>World Action &amp; VLA Models</span>
             <span>Humanoid Whole-Body Control</span>
-            <span>Motion Generation</span>
-            <span>Legged &amp; Wheel-Legged Locomotion</span>
-            <span>Reinforcement Learning</span>
-            <span>Sim-to-Real &amp; Full-Stack Systems</span>
+            <span>3D &amp; Perceptive Locomotion</span>
+            <span>Reinforcement Learning &amp; Sim-to-Real</span>
           </div>
 
           <div class="hero-cta">
@@ -144,15 +155,15 @@
               <div class="reel-overlay-top">
                 <span class="reel-badge" id="reelBadge">
                   <span class="reel-dot"></span>
-                  <span id="reelBadgeText">ζ₀ · Unitree G1 Autonomous Rollout</span>
+                  <span id="reelBadgeText">&zeta;<sub>0</sub> &middot; Unitree G1 Autonomous Rollout</span>
                 </span>
                 <div class="reel-controls">
                   <button type="button" class="reel-icon-btn" id="reelPlayPause" aria-label="Pause or play showcase video" title="Play / Pause">
                     <svg class="ic-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
-                    <svg class="ic-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" hidden><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    <svg class="ic-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
                   </button>
                   <a class="reel-link-btn" id="reelProjectLink" href="https://chenyizhi123.github.io/zeta0-project/" target="_blank" rel="noopener noreferrer">
-                    ζ₀ Project &#8599;
+                    &zeta;<sub>0</sub> <span class="reel-link-word">Project</span> &#8599;
                   </a>
                 </div>
               </div>
@@ -170,50 +181,50 @@
             <!-- Interactive Clip Switcher -->
             <div class="reel-switcher" role="tablist" aria-label="Select robotics highlight clip">
               <button type="button" class="reel-tab active" role="tab" aria-selected="true" data-reel-idx="0">
-                <span class="rt-title">ζ₀ · Tidy Scene</span>
+                <span class="rt-title">&zeta;<sub>0</sub> &middot; Tidy Scene</span>
                 <span class="rt-sub">Unitree G1</span>
               </button>
               <button type="button" class="reel-tab" role="tab" aria-selected="false" data-reel-idx="1">
-                <span class="rt-title">ζ₀ · Hair Drying</span>
-                <span class="rt-sub">HRI · G1</span>
+                <span class="rt-title">&zeta;<sub>0</sub> &middot; Hair Drying</span>
+                <span class="rt-sub">HRI &middot; G1</span>
               </button>
               <button type="button" class="reel-tab" role="tab" aria-selected="false" data-reel-idx="2">
-                <span class="rt-title">ζ₀ · 7-Task Sim</span>
+                <span class="rt-title">&zeta;<sub>0</sub> &middot; 7-Task Sim</span>
                 <span class="rt-sub">HumanoidArena</span>
               </button>
               <button type="button" class="reel-tab" role="tab" aria-selected="false" data-reel-idx="3">
                 <span class="rt-title">GeoAlign</span>
-                <span class="rt-sub">ALOHA · CoRL</span>
+                <span class="rt-sub">ALOHA &middot; CoRL</span>
               </button>
               <button type="button" class="reel-tab" role="tab" aria-selected="false" data-reel-idx="4">
                 <span class="rt-title">UniLab</span>
-                <span class="rt-sub">RL · CoRL</span>
+                <span class="rt-sub">RL &middot; CoRL</span>
               </button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Compact Highlight Strip -->
+      <!-- Editorial Inline Metrics Ledger -->
       <div class="container">
-        <div class="metrics-strip">
-          <div class="metric-item">
-            <span class="metric-val">11</span>
-            <span class="metric-lbl">Research Papers</span>
+        <dl class="metrics-ledger" aria-label="Research summary">
+          <div class="ledger-item">
+            <dt>Research Papers</dt>
+            <dd>11 publications</dd>
           </div>
-          <div class="metric-item">
-            <span class="metric-val">03</span>
-            <span class="metric-lbl">First / Co-First Author</span>
+          <div class="ledger-item">
+            <dt>Lead Authorship</dt>
+            <dd>3 first / co-first author</dd>
           </div>
-          <div class="metric-item">
-            <span class="metric-val">CoRL · AAAI · ICRA · RA-L</span>
-            <span class="metric-lbl">Published Venues</span>
+          <div class="ledger-item">
+            <dt>Published Venues</dt>
+            <dd>CoRL &middot; AAAI &middot; ICRA &middot; RA-L &middot; Robotica</dd>
           </div>
-          <div class="metric-item">
-            <span class="metric-val">7+ Platforms</span>
-            <span class="metric-lbl">G1 · T1 · Go2/W · B2W · ALOHA</span>
+          <div class="ledger-item">
+            <dt>Real-Robot Hardware</dt>
+            <dd>7+ platforms (G1 &middot; T1 &middot; Go2/W &middot; B2W &middot; ALOHA)</dd>
           </div>
-        </div>
+        </dl>
       </div>
     </section>
 
@@ -230,18 +241,16 @@
         <ol class="timeline">
           <li class="timeline-item is-new">
             <div class="tl-date"><time datetime="2026-12-01">Dec 2026</time></div>
-            <div class="tl-dot dot-teal"></div>
+            <div class="tl-dot dot-accent"></div>
             <div class="tl-body">
-              <span class="tl-tag tag-teal">Accepted</span>
               <a href="#p3"><strong>P³</strong></a> has been accepted to the <em>AAAI 2027</em> Main Technical Track.
             </div>
           </li>
           <li class="timeline-item">
             <div class="tl-date"><time datetime="2026-11-23">Nov 2026</time></div>
-            <div class="tl-dot"></div>
+            <div class="tl-dot dot-accent"></div>
             <div class="tl-body">
-              <span class="tl-tag tag-teal">Release</span>
-              Released <a href="#zeta0"><strong>ζ₀</strong></a>, our World Action Model framework with joint scene-and-body foresight for whole-body humanoid control — check out the <a href="https://chenyizhi123.github.io/zeta0-project/" target="_blank" rel="noopener noreferrer">interactive project page</a>, <a href="https://arxiv.org/abs/2611.29277" target="_blank" rel="noopener noreferrer">arXiv paper</a>, <a href="https://github.com/chenyizhi123/Zeta0" target="_blank" rel="noopener noreferrer">GitHub code</a>, and <a href="https://huggingface.co/datasets/SII-yizhi/zeta0-real-dataset" target="_blank" rel="noopener noreferrer">Hugging Face dataset</a>.
+              Released <a href="#zeta0"><strong>&zeta;<sub>0</sub> (Zeta0)</strong></a>, our World Action Model framework with joint scene-and-body foresight for whole-body humanoid control &mdash; explore the <a href="https://chenyizhi123.github.io/zeta0-project/" target="_blank" rel="noopener noreferrer">project page</a>, <a href="https://arxiv.org/abs/2611.29277" target="_blank" rel="noopener noreferrer">arXiv paper</a>, <a href="https://github.com/chenyizhi123/Zeta0" target="_blank" rel="noopener noreferrer">GitHub code</a>, and <a href="https://huggingface.co/datasets/SII-yizhi/zeta0-real-dataset" target="_blank" rel="noopener noreferrer">Hugging Face dataset</a>.
             </div>
           </li>
           <li class="timeline-item">
@@ -269,14 +278,14 @@
             <div class="tl-date"><time datetime="2026-01-31">Jan 2026</time></div>
             <div class="tl-dot"></div>
             <div class="tl-body">
-              Three papers — <a href="#a2cf"><strong>A2CF</strong></a>, <a href="#daac"><strong>DAAC</strong></a>, and <a href="#makp"><strong>MAKP</strong></a> — have been accepted to <em>ICRA 2026</em>.
+              Three papers &mdash; <a href="#a2cf"><strong>A2CF</strong></a>, <a href="#daac"><strong>DAAC</strong></a>, and <a href="#makp"><strong>MAKP</strong></a> &mdash; have been accepted to <em>ICRA 2026</em>.
             </div>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- SELECTED PUBLICATIONS WITH LIVE VIDEO / DIAGRAM TOGGLES -->
+    <!-- SELECTED PUBLICATIONS -->
     <section class="section" id="research" aria-labelledby="research-title">
       <div class="container">
         <div class="section-head">
@@ -303,7 +312,7 @@
               <label class="search-box">
                 <span class="sr-only">Search publications</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <input type="search" id="paper-search" placeholder="Search papers, robots, methods…" autocomplete="off" />
+                <input type="search" id="paper-search" placeholder="Search papers, methods…" autocomplete="off" />
                 <kbd>/</kbd>
               </label>
 
@@ -331,19 +340,21 @@
         <!-- GROUP 1: FIRST-AUTHOR & CO-FIRST FLAGSHIP WORK -->
         <div class="group-bar">
           <h3>First &amp; Co-First Author</h3>
-          <span class="group-count">03 papers</span>
+          <span class="group-count">3 papers</span>
         </div>
 
         <div class="flagship-list">
-          <!-- ζ₀ -->
-          <article class="pub-card pub-flagship" id="zeta0" data-topics="vla locomotion" data-status="review" data-keywords="Unitree G1 humanoid world action model WAM foresight GR00T Psi0 whole-body control dual-response">
+          <!-- ζ₀ (Zeta0) -->
+          <article class="pub-card pub-flagship" id="zeta0" data-topics="vla locomotion" data-status="review" data-keywords="Zeta0 Unitree G1 humanoid world action model WAM foresight GR00T Psi0 whole-body control dual-response">
             <div class="pub-media" data-media-switcher>
               <div class="media-pane active" data-pane="video">
                 <video class="auto-vis-video" src="assets/videos/zeta0_tidy_720p.mp4" poster="assets/videos/zeta0_tidy_poster.jpg" muted loop playsinline preload="metadata"></video>
-                <span class="media-corner-tag">Unitree G1 · 5.6&times;</span>
+                <span class="media-corner-tag">Unitree G1 &middot; 5.6&times;</span>
               </div>
-              <a class="media-pane media-diagram" data-pane="diagram" href="assets/architecture/zeta0.png" data-figure data-caption="ζ₀ — joint scene-and-body foresight &amp; dual-response transfer" aria-label="Enlarge ζ₀ architecture diagram">
-                <img src="assets/architecture/zeta0.png" width="1815" height="728" alt="ζ₀ architecture diagram" loading="lazy" />
+              <a class="media-pane media-diagram" data-pane="diagram" href="assets/architecture/clean/zeta0.png" data-orig="assets/architecture/zeta0.png" data-figure data-caption="ζ₀ (Zeta0) — joint scene-and-body foresight &amp; dual-response transfer" aria-label="Enlarge ζ₀ architecture diagram">
+                <div class="diagram-sheet">
+                  <img src="assets/architecture/clean/zeta0.png" width="1890" height="761" alt="ζ₀ architecture diagram" loading="lazy" />
+                </div>
                 <span class="zoom-chip" aria-hidden="true">Zoom &#8599;</span>
               </a>
               <div class="media-toggle" role="tablist" aria-label="Switch media view">
@@ -354,21 +365,24 @@
 
             <div class="pub-body">
               <div class="pub-meta">
-                <span class="venue-pill venue-teal">arXiv · 2611.29277</span>
-                <span class="role-pill">First author · Project Lead</span>
+                <span class="venue-pill venue-bronze">arXiv &middot; 2611.29277</span>
+                <span class="role-pill">Co-First Author &middot; Project Lead</span>
               </div>
               <h4 class="pub-title">
                 <a href="https://chenyizhi123.github.io/zeta0-project/" target="_blank" rel="noopener noreferrer">
-                  ζ₀<span class="pub-subtitle">A Framework for World Action Models with Joint Scene and Body Foresight in Humanoid Control</span>
+                  &zeta;<sub>0</sub> <span class="pub-alias">(Zeta0)</span><span class="pub-subtitle">A Framework for World Action Models with Joint Scene and Body Foresight in Humanoid Control</span>
                 </a>
               </h4>
+              <p class="pub-authors">
+                <strong class="author-self">Yizhi Chen*</strong>, Zhanxiang Cao*, Yitong Wang, Junyu Liu, Hongchu Zeng, Xinyi Peng, Chuxuan Huang, Yicheng Su, Zihao Zhou, Shengcheng Fu, Haoyang Li, Liyun Yan, Tianyue Zhan, Jianming Ma, Yang Zhang, Keqi Zhu, Xiaxi Si, Jinming Yao, Qiao Sun, Shizeng Zhang, Jiangwei Zhong, Yue Gao<sup>&dagger;</sup>
+              </p>
               <p class="pub-desc">
                 Turns VLA policies into humanoid World Action Models by forecasting future visual features and 29 measured body joints in a shared latent space, supervised in action space via dual-response transfer. Raises success by +18.8 / +9.0 pp on HumanoidArena and +16.7 / +10.0 pp across 300 real Unitree G1 trials.
               </p>
               <div class="pub-tags">
                 <span>World Action Model</span>
                 <span>Unitree G1</span>
-                <span>Ψ₀ &amp; GR00T N1.7</span>
+                <span>&Psi;<sub>0</sub> &amp; GR00T N1.7</span>
               </div>
               <div class="pub-links">
                 <a class="plink plink-accent" href="https://chenyizhi123.github.io/zeta0-project/" target="_blank" rel="noopener noreferrer">Project Page &#8599;</a>
@@ -384,10 +398,12 @@
             <div class="pub-media" data-media-switcher>
               <div class="media-pane active" data-pane="video">
                 <video class="auto-vis-video" src="assets/geoalign-real-robot.mp4" poster="assets/geoalign-real-robot.jpg" muted loop playsinline preload="metadata"></video>
-                <span class="media-corner-tag">ALOHA · Real Robot</span>
+                <span class="media-corner-tag">ALOHA &middot; Real Robot</span>
               </div>
-              <a class="media-pane media-diagram" data-pane="diagram" href="assets/architecture/geoalign.png" data-figure data-caption="GeoAlign — method overview" aria-label="Enlarge GeoAlign architecture diagram">
-                <img src="assets/architecture/geoalign.png" alt="GeoAlign architecture diagram" loading="lazy" />
+              <a class="media-pane media-diagram" data-pane="diagram" href="assets/architecture/clean/geoalign.png" data-orig="assets/architecture/geoalign.png" data-figure data-caption="GeoAlign — method overview" aria-label="Enlarge GeoAlign architecture diagram">
+                <div class="diagram-sheet">
+                  <img src="assets/architecture/clean/geoalign.png" width="1648" height="1089" alt="GeoAlign architecture diagram" loading="lazy" />
+                </div>
                 <span class="zoom-chip" aria-hidden="true">Zoom &#8599;</span>
               </a>
               <div class="media-toggle" role="tablist" aria-label="Switch media view">
@@ -398,16 +414,19 @@
 
             <div class="pub-body">
               <div class="pub-meta">
-                <span class="venue-pill venue-navy">CoRL 2026 · Accepted</span>
-                <span class="role-pill">First author</span>
+                <span class="venue-pill venue-accepted">CoRL 2026 &middot; Accepted</span>
+                <span class="role-pill">First Author</span>
               </div>
               <h4 class="pub-title">
                 <a href="https://arxiv.org/abs/2606.03240" target="_blank" rel="noopener noreferrer">
                   GeoAlign<span class="pub-subtitle">Beyond Semantics with State-Guided Spatial Alignment in VLA Models</span>
                 </a>
               </h4>
+              <p class="pub-authors">
+                <strong class="author-self">Yizhi Chen</strong>, Zhanxiang Cao, Xinyi Peng, Yixiao Zheng, Xiaxi Si, Yiheng Li, Liyun Yan, Keqi Zhu, Xueyun Chen, Shengcheng Fu, Tianyue Zhan, Yufei Jia, Jinming Yao, Yan Xie, Kun Wang, Cewu Lu, Yue Gao<sup>&dagger;</sup>
+              </p>
               <p class="pub-desc">
-                Introduces robot-state-guided spatial alignment to inject fine-grained 3D geometric grounding into vision-language-action policies for accurate bimanual manipulation.
+                Introduces robot-state-guided spatial alignment to inject fine-grained 3D geometric grounding into vision-language-action policies for accurate bimanual manipulation across LIBERO, SimplerEnv, and physical ALOHA tasks.
               </p>
               <div class="pub-tags">
                 <span>Spatial Alignment</span>
@@ -424,12 +443,14 @@
           <!-- HierKick -->
           <article class="pub-card pub-flagship" id="hierkick" data-topics="locomotion rl" data-status="accepted" data-keywords="Booster T1 soccer hierarchical reinforcement learning Robotica">
             <div class="pub-media" data-media-switcher>
-              <a class="media-pane active media-photo" data-pane="photo" href="assets/robots/booster-t1-environment.png" data-figure data-caption="HierKick — Booster T1 real-world soccer test field" aria-label="Enlarge Booster T1 field photo">
-                <img src="assets/robots/booster-t1-environment.png" alt="Booster T1 humanoid robot on real soccer test field" loading="lazy" />
-                <span class="media-corner-tag">Booster T1 · Real Field</span>
+              <a class="media-pane active media-photo" data-pane="photo" href="assets/robots/booster-t1-clean.jpg" data-orig="assets/robots/booster-t1-environment.png" data-figure data-caption="HierKick — Booster T1 real-world soccer test field" aria-label="Enlarge Booster T1 field photo">
+                <img class="img-left-focus" src="assets/robots/booster-t1-clean.jpg" width="742" height="462" alt="Booster T1 humanoid robot on real soccer test field" loading="lazy" />
+                <span class="media-corner-tag">Booster T1 &middot; Real Field</span>
               </a>
-              <a class="media-pane media-diagram" data-pane="diagram" href="assets/architecture/hierkick.png" data-figure data-caption="HierKick — method overview" aria-label="Enlarge HierKick architecture diagram">
-                <img src="assets/architecture/hierkick.png" alt="HierKick architecture diagram" loading="lazy" />
+              <a class="media-pane media-diagram" data-pane="diagram" href="assets/architecture/clean/hierkick.png" data-orig="assets/architecture/hierkick.png" data-figure data-caption="HierKick — hierarchical control framework" aria-label="Enlarge HierKick architecture diagram">
+                <div class="diagram-sheet">
+                  <img src="assets/architecture/clean/hierkick.png" width="1723" height="505" alt="HierKick architecture diagram" loading="lazy" />
+                </div>
                 <span class="zoom-chip" aria-hidden="true">Zoom &#8599;</span>
               </a>
               <div class="media-toggle" role="tablist" aria-label="Switch media view">
@@ -440,16 +461,19 @@
 
             <div class="pub-body">
               <div class="pub-meta">
-                <span class="venue-pill venue-navy">Robotica · Accepted</span>
-                <span class="role-pill">First author</span>
+                <span class="venue-pill venue-accepted">Robotica &middot; Accepted</span>
+                <span class="role-pill">First Author</span>
               </div>
               <h4 class="pub-title">
                 <a href="https://arxiv.org/abs/2603.00948" target="_blank" rel="noopener noreferrer">
                   HierKick<span class="pub-subtitle">Hierarchical Reinforcement Learning for Vision-Guided Soccer Robot Control</span>
                 </a>
               </h4>
+              <p class="pub-authors">
+                <strong class="author-self">Yizhi Chen</strong>, Zheng Zhang, Zhanxiang Cao, Yihe Chen, Shengcheng Fu, Liyun Yan, Yang Zhang, Jiali Liu, Haoyang Li, Yue Gao
+              </p>
               <p class="pub-desc">
-                Connects high-level visual decision-making with reusable low-level motion skills to smoothly coordinate approaching, aligning, dribbling, and kicking on a real humanoid.
+                Connects 5 Hz visual tactical decision-making with 50 Hz reusable locomotion skills to smoothly coordinate approaching, aligning, dribbling, and shooting on a physical Booster T1 humanoid.
               </p>
               <div class="pub-tags">
                 <span>Hierarchical RL</span>
@@ -463,241 +487,235 @@
           </article>
         </div>
 
-        <!-- GROUP 2: CO-AUTHORED RESEARCH -->
+        <!-- GROUP 2: CO-AUTHORED RESEARCH (COMPACT ACADEMIC LIST) -->
         <div class="group-bar coauthor-bar">
           <h3>Co-Authored Research</h3>
-          <span class="group-count">08 papers</span>
+          <span class="group-count">8 papers</span>
         </div>
 
-        <div class="coauthor-grid">
+        <div class="coauthor-list">
           <!-- UniLab -->
-          <article class="pub-card pub-compact" id="unilab" data-topics="rl" data-status="accepted" data-keywords="CPU GPU simulation training infrastructure CoRL">
-            <div class="pub-media pub-media-sm" data-media-switcher>
+          <article class="pub-card pub-row" id="unilab" data-topics="rl" data-status="accepted" data-keywords="CPU GPU simulation training infrastructure CoRL">
+            <div class="row-media" data-media-switcher>
               <div class="media-pane active" data-pane="video">
                 <video class="auto-vis-video" src="assets/unilab-sharpa.mp4" poster="assets/unilab-sharpa.jpg" muted loop playsinline preload="metadata"></video>
-                <span class="media-corner-tag">Demo Video</span>
               </div>
-              <a class="media-pane media-diagram" data-pane="diagram" href="assets/architecture/unilab.png" data-figure data-caption="UniLab — method overview" aria-label="Enlarge UniLab diagram">
-                <img src="assets/architecture/unilab.png" alt="UniLab architecture diagram" loading="lazy" />
-                <span class="zoom-chip" aria-hidden="true">Zoom &#8599;</span>
+              <a class="media-pane media-diagram" data-pane="diagram" href="assets/architecture/clean/unilab.png" data-orig="assets/architecture/unilab.png" data-figure data-caption="UniLab — heterogeneous RL system architecture" aria-label="Enlarge UniLab diagram">
+                <img src="assets/architecture/clean/unilab.png" width="2023" height="710" alt="UniLab architecture diagram" loading="lazy" />
               </a>
-              <div class="media-toggle" role="tablist">
+              <div class="media-toggle media-toggle-xs" role="tablist">
                 <button type="button" class="mt-btn active" data-switch="video">&#9654; Video</button>
                 <button type="button" class="mt-btn" data-switch="diagram">Diagram</button>
               </div>
             </div>
-            <div class="pub-body">
-              <div class="pub-meta">
-                <span class="venue-pill venue-navy">CoRL 2026 · Accepted</span>
+            <div class="row-body">
+              <div class="row-meta">
+                <span class="venue-pill venue-accepted">CoRL 2026</span>
                 <span class="role-pill">Co-author</span>
               </div>
-              <h4 class="pub-title">
+              <h4 class="row-title">
                 <a href="https://arxiv.org/abs/2605.30313" target="_blank" rel="noopener noreferrer">
-                  UniLab<span class="pub-subtitle">A Heterogeneous Architecture for Robot RL Beyond GPU-Dominant Paradigms</span>
+                  <strong>UniLab:</strong> A Heterogeneous Architecture for Robot RL Beyond GPU-Dominant Paradigms
                 </a>
               </h4>
-              <p class="pub-desc">Decouples CPU physics simulation and GPU policy learning for scalable, cross-platform robot RL training.</p>
-              <div class="pub-links">
-                <a class="plink plink-accent" href="https://unilabsim.github.io/" target="_blank" rel="noopener noreferrer">Project &#8599;</a>
-                <a class="plink" href="https://arxiv.org/abs/2605.30313" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>
+              <p class="row-desc">Decouples CPU physics simulation and GPU policy learning for scalable, cross-platform robot RL training.</p>
+              <div class="row-links">
+                <a class="plink plink-sm plink-accent" href="https://unilabsim.github.io/" target="_blank" rel="noopener noreferrer">Project &#8599;</a>
+                <a class="plink plink-sm" href="https://arxiv.org/abs/2605.30313" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>
               </div>
             </div>
           </article>
 
           <!-- GLAD -->
-          <article class="pub-card pub-compact" id="glad" data-topics="vla locomotion rl" data-status="accepted" data-keywords="Unitree G1 terrain perception attention RA-L">
-            <div class="pub-media pub-media-sm" data-media-switcher>
-              <a class="media-pane active media-photo" data-pane="photo" href="assets/glad.png" data-figure data-caption="GLAD — Unitree G1 perceptive locomotion" aria-label="Enlarge GLAD real robot photo">
-                <img src="assets/glad.png" alt="Unitree G1 crossing terrain in GLAD" loading="lazy" />
-                <span class="media-corner-tag">Unitree G1</span>
+          <article class="pub-card pub-row" id="glad" data-topics="vla locomotion rl" data-status="accepted" data-keywords="Unitree G1 terrain perception attention RA-L">
+            <div class="row-media" data-media-switcher>
+              <a class="media-pane active media-photo" data-pane="photo" href="assets/glad.png" data-figure data-caption="GLAD — Unitree G1 perceptive terrain locomotion" aria-label="Enlarge GLAD real robot photo">
+                <img src="assets/glad.png" width="1448" height="820" alt="Unitree G1 crossing terrain in GLAD" loading="lazy" />
               </a>
-              <a class="media-pane media-diagram" data-pane="diagram" href="assets/architecture/glad.png" data-figure data-caption="GLAD — method overview" aria-label="Enlarge GLAD architecture diagram">
-                <img src="assets/architecture/glad.png" alt="GLAD architecture diagram" loading="lazy" />
-                <span class="zoom-chip" aria-hidden="true">Zoom &#8599;</span>
+              <a class="media-pane media-diagram" data-pane="diagram" href="assets/architecture/clean/glad.png" data-orig="assets/architecture/glad.png" data-figure data-caption="GLAD — global-local attention decomposition" aria-label="Enlarge GLAD architecture diagram">
+                <img src="assets/architecture/clean/glad.png" width="1250" height="439" alt="GLAD architecture diagram" loading="lazy" />
               </a>
-              <div class="media-toggle" role="tablist">
+              <div class="media-toggle media-toggle-xs" role="tablist">
                 <button type="button" class="mt-btn active" data-switch="photo">Real G1</button>
                 <button type="button" class="mt-btn" data-switch="diagram">Diagram</button>
               </div>
             </div>
-            <div class="pub-body">
-              <div class="pub-meta">
-                <span class="venue-pill venue-navy">RA-L · Accepted</span>
+            <div class="row-body">
+              <div class="row-meta">
+                <span class="venue-pill venue-accepted">IEEE RA-L</span>
                 <span class="role-pill">Co-author</span>
               </div>
-              <h4 class="pub-title">
+              <h4 class="row-title">
                 <a href="https://arxiv.org/abs/2606.00637" target="_blank" rel="noopener noreferrer">
-                  GLAD<span class="pub-subtitle">Global-Local Attention Decomposition for Terrain Encoding in Humanoid Perceptive Locomotion</span>
+                  <strong>GLAD:</strong> Global-Local Attention Decomposition for Terrain Encoding in Humanoid Perceptive Locomotion
                 </a>
               </h4>
-              <p class="pub-desc">Separates global terrain context from state-conditioned foothold attention for reliable perceptive humanoid walking.</p>
-              <div class="pub-links">
-                <a class="plink" href="https://arxiv.org/abs/2606.00637" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>
+              <p class="row-desc">Separates global terrain context from state-conditioned foothold attention for reliable perceptive humanoid walking.</p>
+              <div class="row-links">
+                <a class="plink plink-sm" href="https://arxiv.org/abs/2606.00637" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>
               </div>
             </div>
           </article>
 
           <!-- P³ -->
-          <article class="pub-card pub-compact" id="p3" data-topics="rl" data-status="accepted" data-keywords="VAE latent stochastic reinforcement learning AAAI 2027 AAAI-27 Main Technical Track">
-            <div class="pub-media pub-media-sm">
-              <a class="media-pane active media-diagram" href="assets/architecture/p3.png" data-figure data-caption="P³ — method overview" aria-label="Enlarge P³ architecture diagram">
-                <img src="assets/architecture/p3.png" alt="P³ architecture diagram" loading="lazy" />
-                <span class="zoom-chip" aria-hidden="true">Zoom &#8599;</span>
+          <article class="pub-card pub-row" id="p3" data-topics="rl" data-status="accepted" data-keywords="VAE latent stochastic reinforcement learning AAAI 2027 AAAI-27 Main Technical Track">
+            <div class="row-media">
+              <a class="media-pane active media-diagram" href="assets/architecture/clean/p3.png" data-orig="assets/architecture/p3.png" data-figure data-caption="P³ — probabilistic policy propagation overview" aria-label="Enlarge P³ architecture diagram">
+                <img src="assets/architecture/clean/p3.png" width="2104" height="881" alt="P³ architecture diagram" loading="lazy" />
+                <span class="zoom-chip zoom-chip-xs" aria-hidden="true">Zoom &#8599;</span>
               </a>
             </div>
-            <div class="pub-body">
-              <div class="pub-meta">
-                <span class="venue-pill venue-navy">AAAI 2027 · Accepted</span>
+            <div class="row-body">
+              <div class="row-meta">
+                <span class="venue-pill venue-accepted">AAAI 2027</span>
                 <span class="role-pill">Co-author</span>
               </div>
-              <h4 class="pub-title">
+              <h4 class="row-title">
                 <a href="https://arxiv.org/abs/2607.25541" target="_blank" rel="noopener noreferrer">
-                  P³<span class="pub-subtitle">Probabilistic Policy Propagation for Stable VAE-Based Robot Learning</span>
+                  <strong>P³:</strong> Probabilistic Policy Propagation for Stable VAE-Based Robot Learning
                 </a>
               </h4>
-              <p class="pub-desc">Distribution-aware optimization for stable policy learning over stochastic latent action representations.</p>
-              <div class="pub-links">
-                <a class="plink" href="https://arxiv.org/abs/2607.25541" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>
-                <a class="plink" href="https://github.com/ylyem9x/P3_Open" target="_blank" rel="noopener noreferrer">Code &#8599;</a>
+              <p class="row-desc">Distribution-aware optimization for stable policy learning over stochastic latent action representations.</p>
+              <div class="row-links">
+                <a class="plink plink-sm" href="https://arxiv.org/abs/2607.25541" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>
+                <a class="plink plink-sm" href="https://github.com/ylyem9x/P3_Open" target="_blank" rel="noopener noreferrer">Code &#8599;</a>
               </div>
             </div>
           </article>
 
           <!-- BeJEPA -->
-          <article class="pub-card pub-compact" id="bejepa" data-topics="vla locomotion rl" data-status="review" data-keywords="Unitree G1 humanoid behavior world model JEPA unsupervised reinforcement learning dynamic successor predictor MPC world-anchored control 2610.23127">
-            <div class="pub-media pub-media-sm">
-              <a class="media-pane active media-diagram" href="assets/architecture/bejepa.png" data-figure data-caption="BeJEPA — goal-conditioned humanoid Behavior World Model" aria-label="Enlarge BeJEPA overview diagram">
-                <img src="assets/architecture/bejepa.png" width="1693" height="721" alt="BeJEPA goal-conditioned humanoid Behavior World Model diagram" loading="lazy" />
-                <span class="zoom-chip" aria-hidden="true">Zoom &#8599;</span>
+          <article class="pub-card pub-row" id="bejepa" data-topics="vla locomotion rl" data-status="review" data-keywords="Unitree G1 humanoid behavior world model JEPA unsupervised reinforcement learning dynamic successor predictor MPC world-anchored control 2610.23127">
+            <div class="row-media">
+              <a class="media-pane active media-diagram" href="assets/architecture/clean/bejepa.png" data-orig="assets/architecture/bejepa.png" data-figure data-caption="BeJEPA — goal-conditioned humanoid Behavior World Model" aria-label="Enlarge BeJEPA overview diagram">
+                <img src="assets/architecture/clean/bejepa.png" width="1781" height="773" alt="BeJEPA goal-conditioned humanoid Behavior World Model diagram" loading="lazy" />
+                <span class="zoom-chip zoom-chip-xs" aria-hidden="true">Zoom &#8599;</span>
               </a>
             </div>
-            <div class="pub-body">
-              <div class="pub-meta">
-                <span class="venue-pill venue-slate">arXiv · 2610.23127</span>
+            <div class="row-body">
+              <div class="row-meta">
+                <span class="venue-pill venue-preprint">arXiv &middot; 2610.23127</span>
                 <span class="role-pill">Co-author</span>
               </div>
-              <h4 class="pub-title">
+              <h4 class="row-title">
                 <a href="https://arxiv.org/abs/2610.23127" target="_blank" rel="noopener noreferrer">
-                  BeJEPA<span class="pub-subtitle">A Goal-Conditioned Humanoid Behavior World Model via Unsupervised RL</span>
+                  <strong>BeJEPA:</strong> A Goal-Conditioned Humanoid Behavior World Model via Unsupervised RL
                 </a>
               </h4>
-              <p class="pub-desc">Joint-embedding behavior world model pairing dynamic and successor predictors for world-anchored whole-body control on Unitree G1.</p>
-              <div class="pub-links">
-                <a class="plink plink-accent" href="https://ylyem9x.github.io/BeJEPA-project/" target="_blank" rel="noopener noreferrer">Project &#8599;</a>
-                <a class="plink" href="https://arxiv.org/abs/2610.23127" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>
-                <a class="plink" href="https://github.com/ylyem9x/BeJEPA-project" target="_blank" rel="noopener noreferrer">Code &#8599;</a>
+              <p class="row-desc">Joint-embedding behavior world model pairing dynamic and successor predictors for world-anchored whole-body control on Unitree G1.</p>
+              <div class="row-links">
+                <a class="plink plink-sm plink-accent" href="https://ylyem9x.github.io/BeJEPA-project/" target="_blank" rel="noopener noreferrer">Project &#8599;</a>
+                <a class="plink plink-sm" href="https://arxiv.org/abs/2610.23127" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>
+                <a class="plink plink-sm" href="https://github.com/ylyem9x/BeJEPA-project" target="_blank" rel="noopener noreferrer">Code &#8599;</a>
               </div>
             </div>
           </article>
 
           <!-- PartiGen -->
-          <article class="pub-card pub-compact" id="partigen" data-topics="vla locomotion" data-status="review" data-keywords="Unitree G1 language-conditioned humanoid motion generation part-aware VAE latent diffusion CLIP GRIT 2610.13373">
-            <div class="pub-media pub-media-sm">
-              <a class="media-pane active media-diagram" href="assets/architecture/partigen.png" data-figure data-caption="PartiGen — part-aware motion VAE &amp; duration-adaptive latent diffusion" aria-label="Enlarge PartiGen architecture diagram">
-                <img src="assets/architecture/partigen.png" width="1524" height="842" alt="PartiGen architecture and training pipeline diagram" loading="lazy" />
-                <span class="zoom-chip" aria-hidden="true">Zoom &#8599;</span>
+          <article class="pub-card pub-row" id="partigen" data-topics="vla locomotion" data-status="review" data-keywords="Unitree G1 language-conditioned humanoid motion generation part-aware VAE latent diffusion CLIP GRIT 2610.13373">
+            <div class="row-media">
+              <a class="media-pane active media-diagram" href="assets/architecture/clean/partigen.png" data-orig="assets/architecture/partigen.png" data-figure data-caption="PartiGen — part-aware motion VAE &amp; duration-adaptive latent diffusion" aria-label="Enlarge PartiGen architecture diagram">
+                <img src="assets/architecture/clean/partigen.png" width="1596" height="895" alt="PartiGen architecture and training pipeline diagram" loading="lazy" />
+                <span class="zoom-chip zoom-chip-xs" aria-hidden="true">Zoom &#8599;</span>
               </a>
             </div>
-            <div class="pub-body">
-              <div class="pub-meta">
-                <span class="venue-pill venue-slate">arXiv · 2610.13373</span>
+            <div class="row-body">
+              <div class="row-meta">
+                <span class="venue-pill venue-preprint">arXiv &middot; 2610.13373</span>
                 <span class="role-pill">Co-author</span>
               </div>
-              <h4 class="pub-title">
+              <h4 class="row-title">
                 <a href="https://arxiv.org/abs/2610.13373" target="_blank" rel="noopener noreferrer">
-                  PartiGen<span class="pub-subtitle">Part-Aware Representations for Language-Conditioned Humanoid Motion Generation</span>
+                  <strong>PartiGen:</strong> Part-Aware Representations for Language-Conditioned Humanoid Motion Generation
                 </a>
               </h4>
-              <p class="pub-desc">Body-part-aware motion VAE and duration-adaptive latent diffusion translating natural language into executable whole-body motions on Unitree G1.</p>
-              <div class="pub-links">
-                <a class="plink plink-accent" href="https://andyhuangzz01.github.io/partigen-paper/" target="_blank" rel="noopener noreferrer">Project &#8599;</a>
-                <a class="plink" href="https://arxiv.org/abs/2610.13373" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>
+              <p class="row-desc">Body-part-aware motion VAE and duration-adaptive latent diffusion translating natural language into executable whole-body motions on Unitree G1.</p>
+              <div class="row-links">
+                <a class="plink plink-sm plink-accent" href="https://andyhuangzz01.github.io/partigen-paper/" target="_blank" rel="noopener noreferrer">Project &#8599;</a>
+                <a class="plink plink-sm" href="https://arxiv.org/abs/2610.13373" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>
               </div>
             </div>
           </article>
 
           <!-- A2CF -->
-          <article class="pub-card pub-compact" id="a2cf" data-topics="locomotion rl" data-status="accepted" data-keywords="humanoid motion skills curriculum assistance ICRA">
-            <div class="pub-media pub-media-sm">
-              <a class="media-pane active media-diagram" href="assets/architecture/a2cf.png" data-figure data-caption="A2CF — method overview" aria-label="Enlarge A2CF architecture diagram">
-                <img src="assets/architecture/a2cf.png" alt="A2CF architecture diagram" loading="lazy" />
-                <span class="zoom-chip" aria-hidden="true">Zoom &#8599;</span>
+          <article class="pub-card pub-row" id="a2cf" data-topics="locomotion rl" data-status="accepted" data-keywords="humanoid motion skills curriculum assistance ICRA">
+            <div class="row-media">
+              <a class="media-pane active media-diagram" href="assets/architecture/clean/a2cf.png" data-orig="assets/architecture/a2cf.png" data-figure data-caption="A2CF — adaptive assistive curriculum force framework" aria-label="Enlarge A2CF architecture diagram">
+                <img src="assets/architecture/clean/a2cf.png" width="1419" height="782" alt="A2CF architecture diagram" loading="lazy" />
+                <span class="zoom-chip zoom-chip-xs" aria-hidden="true">Zoom &#8599;</span>
               </a>
             </div>
-            <div class="pub-body">
-              <div class="pub-meta">
-                <span class="venue-pill venue-navy">ICRA 2026 · Accepted</span>
+            <div class="row-body">
+              <div class="row-meta">
+                <span class="venue-pill venue-accepted">ICRA 2026</span>
                 <span class="role-pill">Co-author</span>
               </div>
-              <h4 class="pub-title">
+              <h4 class="row-title">
                 <a href="https://arxiv.org/abs/2506.23125" target="_blank" rel="noopener noreferrer">
-                  A2CF<span class="pub-subtitle">Learning Motion Skills with Adaptive Assistive Curriculum Force in Humanoid Robots</span>
+                  <strong>A2CF:</strong> Learning Motion Skills with Adaptive Assistive Curriculum Force in Humanoid Robots
                 </a>
               </h4>
-              <p class="pub-desc">Adaptive assistive force guides early humanoid motion learning and anneals smoothly to autonomous skill execution.</p>
-              <div class="pub-links">
-                <a class="plink" href="https://arxiv.org/abs/2506.23125" target="_blank" rel="noopener noreferrer">Preprint &#8599;</a>
-                <a class="plink" href="https://ras.papercept.net/conferences/conferences/ICRA26/program/ICRA26_ContentListWeb_5.html#thi2i_317" target="_blank" rel="noopener noreferrer">Conference &#8599;</a>
+              <p class="row-desc">Adaptive assistive force guides early humanoid motion learning and anneals smoothly to autonomous skill execution.</p>
+              <div class="row-links">
+                <a class="plink plink-sm" href="https://arxiv.org/abs/2506.23125" target="_blank" rel="noopener noreferrer">Preprint &#8599;</a>
+                <a class="plink plink-sm" href="https://ras.papercept.net/conferences/conferences/ICRA26/program/ICRA26_ContentListWeb_5.html#thi2i_317" target="_blank" rel="noopener noreferrer">Conference &#8599;</a>
               </div>
             </div>
           </article>
 
           <!-- DAAC -->
-          <article class="pub-card pub-compact" id="daac" data-topics="locomotion rl" data-status="accepted" data-keywords="Unitree Go2 quadruped disturbance compensation ICRA">
-            <div class="pub-media pub-media-sm" data-media-switcher>
-              <a class="media-pane active media-photo" data-pane="photo" href="assets/robots/go2-real-world.png" data-figure data-caption="DAAC — Unitree Go2 real-world disturbance compensation" aria-label="Enlarge Unitree Go2 real-world photo">
-                <img src="assets/robots/go2-real-world.png" alt="Unitree Go2 in real-world DAAC experiment" loading="lazy" />
-                <span class="media-corner-tag">Unitree Go2</span>
+          <article class="pub-card pub-row" id="daac" data-topics="locomotion rl" data-status="accepted" data-keywords="Unitree Go2 quadruped disturbance compensation ICRA">
+            <div class="row-media" data-media-switcher>
+              <a class="media-pane active media-photo" data-pane="photo" href="assets/robots/go2-clean.jpg" data-orig="assets/robots/go2-real-world.png" data-figure data-caption="DAAC — Unitree Go2 real-world disturbance compensation" aria-label="Enlarge Unitree Go2 real-world photo">
+                <img src="assets/robots/go2-clean.jpg" width="752" height="538" alt="Unitree Go2 in real-world DAAC experiment" loading="lazy" />
               </a>
-              <a class="media-pane media-diagram" data-pane="diagram" href="assets/architecture/daac.png" data-figure data-caption="DAAC — method overview" aria-label="Enlarge DAAC architecture diagram">
-                <img src="assets/architecture/daac.png" alt="DAAC architecture diagram" loading="lazy" />
-                <span class="zoom-chip" aria-hidden="true">Zoom &#8599;</span>
+              <a class="media-pane media-diagram" data-pane="diagram" href="assets/architecture/clean/daac.png" data-orig="assets/architecture/daac.png" data-figure data-caption="DAAC — disturbance-aware hybrid force-position control" aria-label="Enlarge DAAC architecture diagram">
+                <img src="assets/architecture/clean/daac.png" width="1380" height="394" alt="DAAC architecture diagram" loading="lazy" />
               </a>
-              <div class="media-toggle" role="tablist">
+              <div class="media-toggle media-toggle-xs" role="tablist">
                 <button type="button" class="mt-btn active" data-switch="photo">Real Go2</button>
                 <button type="button" class="mt-btn" data-switch="diagram">Diagram</button>
               </div>
             </div>
-            <div class="pub-body">
-              <div class="pub-meta">
-                <span class="venue-pill venue-navy">ICRA 2026 · Accepted</span>
+            <div class="row-body">
+              <div class="row-meta">
+                <span class="venue-pill venue-accepted">ICRA 2026</span>
                 <span class="role-pill">Co-author</span>
               </div>
-              <h4 class="pub-title">
+              <h4 class="row-title">
                 <a href="https://arxiv.org/abs/2506.00472" target="_blank" rel="noopener noreferrer">
-                  DAAC<span class="pub-subtitle">Disturbance-Aware Adaptive Compensation in Hybrid Force-Position Locomotion Policy</span>
+                  <strong>DAAC:</strong> Disturbance-Aware Adaptive Compensation in Hybrid Force-Position Locomotion Policy
                 </a>
               </h4>
-              <p class="pub-desc">Combines hybrid position-torque control with online disturbance estimation for resilient legged locomotion.</p>
-              <div class="pub-links">
-                <a class="plink" href="https://arxiv.org/abs/2506.00472" target="_blank" rel="noopener noreferrer">Preprint &#8599;</a>
-                <a class="plink" href="https://ras.papercept.net/conferences/conferences/ICRA26/program/ICRA26_ContentListWeb_4.html#wei2i_317" target="_blank" rel="noopener noreferrer">Conference &#8599;</a>
+              <p class="row-desc">Combines hybrid position-torque control with online disturbance estimation for resilient legged locomotion.</p>
+              <div class="row-links">
+                <a class="plink plink-sm" href="https://arxiv.org/abs/2506.00472" target="_blank" rel="noopener noreferrer">Preprint &#8599;</a>
+                <a class="plink plink-sm" href="https://ras.papercept.net/conferences/conferences/ICRA26/program/ICRA26_ContentListWeb_4.html#wei2i_317" target="_blank" rel="noopener noreferrer">Conference &#8599;</a>
               </div>
             </div>
           </article>
 
           <!-- MAKP -->
-          <article class="pub-card pub-compact" id="makp" data-topics="locomotion rl" data-status="accepted" data-keywords="Booster T1 soccer diffusion motion generation multi-critic curriculum ICRA">
-            <div class="pub-media pub-media-sm">
-              <a class="media-pane active media-diagram" href="assets/architecture/makp-overview.svg" data-figure data-caption="MAKP — method summary redrawn from the official ICRA abstract" aria-label="Enlarge MAKP method summary">
-                <img src="assets/architecture/makp-overview.svg" width="1280" height="420" alt="MAKP method summary" loading="lazy" />
-                <span class="zoom-chip" aria-hidden="true">Zoom &#8599;</span>
+          <article class="pub-card pub-row" id="makp" data-topics="locomotion rl" data-status="accepted" data-keywords="Booster T1 soccer diffusion motion generation multi-critic curriculum ICRA">
+            <div class="row-media">
+              <a class="media-pane active media-diagram" href="assets/architecture/makp-overview.svg" data-figure data-caption="MAKP — method summary redrawn from the official ICRA 2026 abstract" aria-label="Enlarge MAKP method summary">
+                <img src="assets/architecture/makp-overview.svg" width="1280" height="540" alt="MAKP method summary" loading="lazy" />
+                <span class="zoom-chip zoom-chip-xs" aria-hidden="true">Zoom &#8599;</span>
               </a>
             </div>
-            <div class="pub-body">
-              <div class="pub-meta">
-                <span class="venue-pill venue-navy">ICRA 2026 · Accepted</span>
+            <div class="row-body">
+              <div class="row-meta">
+                <span class="venue-pill venue-accepted">ICRA 2026</span>
                 <span class="role-pill">Co-author</span>
               </div>
-              <h4 class="pub-title">
+              <h4 class="row-title">
                 <a href="https://doi.org/10.1109/ICRA57385.2026.11697574" target="_blank" rel="noopener noreferrer">
-                  MAKP<span class="pub-subtitle">Multi-Mode Accurate Kicking Policy for Humanoid Robots</span>
+                  <strong>MAKP:</strong> Multi-Mode Accurate Kicking Policy for Humanoid Robots
                 </a>
               </h4>
-              <p class="pub-desc">Diffusion-generated motions and staged multi-critic curriculum learning balance kicking accuracy and balance stability.</p>
-              <div class="pub-links">
-                <a class="plink" href="https://doi.org/10.1109/ICRA57385.2026.11697574" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>
-                <a class="plink" href="https://ras.papercept.net/conferences/conferences/ICRA26/program/ICRA26_ContentListWeb_3.html#tui2i_158" target="_blank" rel="noopener noreferrer">Conference &#8599;</a>
+              <p class="row-desc">Diffusion-generated motions and staged multi-critic curriculum learning balance kicking accuracy and whole-body stability.</p>
+              <div class="row-links">
+                <a class="plink plink-sm" href="https://doi.org/10.1109/ICRA57385.2026.11697574" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>
+                <a class="plink plink-sm" href="https://ras.papercept.net/conferences/conferences/ICRA26/program/ICRA26_ContentListWeb_3.html#tui2i_158" target="_blank" rel="noopener noreferrer">Conference &#8599;</a>
               </div>
             </div>
           </article>
@@ -705,36 +723,36 @@
       </div>
     </section>
 
-    <!-- REAL-WORLD HARDWARE GALLERY -->
+    <!-- UNIFIED REAL-WORLD ROBOT SYSTEMS (PLATFORMS + FULL-STACK ENGINEERING) -->
     <section class="section band-tint" id="platforms" aria-labelledby="platforms-title">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">REAL HARDWARE</p>
-            <h2 id="platforms-title">Embodied Platforms in Action</h2>
+            <p class="eyebrow">REAL-WORLD SYSTEMS</p>
+            <h2 id="platforms-title">Embodied Platforms &amp; Full-Stack Deployment</h2>
           </div>
-          <p class="section-sub-right">Unitree G1 · Booster T1 · Unitree Go2 / Go2W / B2W · HONOR · ALOHA</p>
+          <p class="section-sub-right">Unitree G1 &middot; Booster T1 &middot; Go2 / Go2W / B2W &middot; HONOR &middot; ALOHA</p>
         </div>
 
         <div class="bento-hardware">
           <div class="hw-tile hw-wide">
-            <video class="auto-vis-video" src="assets/videos/zeta0_hair_720p.mp4" poster="assets/videos/zeta0_hair_poster.jpg" muted loop playsinline preload="metadata"></video>
+            <video class="auto-vis-video" src="assets/videos/g1_locomanip_clean.mp4" poster="assets/videos/g1_locomanip_poster.jpg" muted loop playsinline preload="metadata"></video>
             <div class="hw-caption">
-              <span class="hw-badge">Unitree G1 · Human-Robot Interaction</span>
-              <p>ζ₀ closed-loop hair drying with dual dexterous hands &amp; SONIC controller</p>
+              <span class="hw-badge">Unitree G1 &middot; Loco-Manipulation</span>
+              <p>&zeta;<sub>0</sub> autonomous obstacle avoidance &amp; tabletop placement on physical humanoid hardware</p>
             </div>
           </div>
 
-          <a class="hw-tile" href="assets/robots/booster-t1-environment.png" data-figure data-caption="Booster T1 — Real-world vision-guided soccer control (HierKick)">
-            <img src="assets/robots/booster-t1-environment.png" alt="Booster T1 humanoid robot on real soccer field" loading="lazy" />
+          <a class="hw-tile" href="assets/robots/booster-t1-clean.jpg" data-orig="assets/robots/booster-t1-environment.png" data-figure data-caption="Booster T1 — Real-world vision-guided soccer control (HierKick)">
+            <img class="img-left-focus" src="assets/robots/booster-t1-clean.jpg" width="742" height="462" alt="Booster T1 humanoid robot on real soccer field" loading="lazy" />
             <div class="hw-caption">
               <span class="hw-badge">Booster T1</span>
               <p>Vision-guided soccer locomotion &amp; kicking</p>
             </div>
           </a>
 
-          <a class="hw-tile" href="assets/robots/go2-real-world.png" data-figure data-caption="Unitree Go2 — Hybrid force-position disturbance compensation (DAAC)">
-            <img src="assets/robots/go2-real-world.png" alt="Unitree Go2 quadruped robot real-world experiment" loading="lazy" />
+          <a class="hw-tile" href="assets/robots/go2-clean.jpg" data-orig="assets/robots/go2-real-world.png" data-figure data-caption="Unitree Go2 — Hybrid force-position disturbance compensation (DAAC)">
+            <img src="assets/robots/go2-clean.jpg" width="752" height="538" alt="Unitree Go2 quadruped robot real-world experiment" loading="lazy" />
             <div class="hw-caption">
               <span class="hw-badge">Unitree Go2</span>
               <p>Disturbance-aware legged locomotion</p>
@@ -742,39 +760,28 @@
           </a>
 
           <a class="hw-tile" href="assets/glad.png" data-figure data-caption="Unitree G1 — Perceptive terrain locomotion (GLAD)">
-            <img src="assets/glad.png" alt="Unitree G1 perceptive terrain crossing" loading="lazy" />
+            <img src="assets/glad.png" width="1448" height="820" alt="Unitree G1 perceptive terrain crossing" loading="lazy" />
             <div class="hw-caption">
-              <span class="hw-badge">Unitree G1 · Locomotion</span>
+              <span class="hw-badge">Unitree G1 &middot; Locomotion</span>
               <p>Global-local terrain attention walking</p>
             </div>
           </a>
 
           <a class="hw-tile" href="assets/geoalign-real-robot.jpg" data-figure data-caption="ALOHA — State-guided spatial alignment for tabletop manipulation (GeoAlign)">
-            <img src="assets/geoalign-real-robot.jpg" alt="ALOHA bimanual manipulation setup" loading="lazy" />
+            <img src="assets/geoalign-real-robot.jpg" width="800" height="450" alt="ALOHA bimanual manipulation setup" loading="lazy" />
             <div class="hw-caption">
-              <span class="hw-badge">ALOHA · Bimanual</span>
+              <span class="hw-badge">ALOHA &middot; Bimanual</span>
               <p>Geometry-aware VLA manipulation</p>
             </div>
           </a>
         </div>
-      </div>
-    </section>
 
-    <!-- HANDS-ON ENGINEERING & SYSTEMS -->
-    <section class="section" id="projects" aria-labelledby="projects-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">HANDS-ON ENGINEERING</p>
-            <h2 id="projects-title">From Policies to Real Robots</h2>
-          </div>
-        </div>
-
-        <div class="systems-grid">
+        <!-- Integrated Full-Stack Engineering Cards -->
+        <div class="systems-grid" id="projects">
           <article class="system-card">
             <div class="sys-top">
               <span class="sys-kicker">PERCEPTION &amp; CONTROL</span>
-              <span class="sys-badge">Team Lead · 4 Engineers</span>
+              <span class="sys-badge">Team Lead &middot; 4 Engineers</span>
             </div>
             <h3>Wheel-Legged Locomotion &amp; Perceptive Walking</h3>
             <p>
@@ -795,7 +802,7 @@
             </div>
             <h3>Humanoid &amp; Quadruped Full-Stack Deployment</h3>
             <p>
-              Full-stack real-robot deployment across Unitree G1, Booster T1, ALOHA, and wheel-legged / quadruped platforms (Go2, Go2W, B2W, HONOR)—closing the loop from low-level motion control and whole-body teleoperation data collection to long-horizon autonomous manipulation.
+              Full-stack real-robot deployment across Unitree G1, Booster T1, ALOHA, and wheel-legged / quadruped platforms (Go2, Go2W, B2W, HONOR)&mdash;closing the loop from low-level motion control and whole-body teleoperation to long-horizon autonomous manipulation.
             </p>
             <div class="sys-tags">
               <span>Sim-to-Real</span>
@@ -809,7 +816,7 @@
     </section>
 
     <!-- CONTACT & WECHAT -->
-    <section class="section band-tint" id="contact" aria-labelledby="contact-title">
+    <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="container contact-grid">
         <div class="contact-left">
           <p class="eyebrow">CONTACT</p>
@@ -865,7 +872,7 @@
       <span>&copy; <span id="year">2026</span> Yizhi Chen &middot; Embodied Intelligence &amp; Robot Learning</span>
       <div class="footer-links">
         <a href="credits.html">Media credits</a>
-        <a href="https://chenyizhi123.github.io/zeta0-project/" target="_blank" rel="noopener noreferrer">ζ₀ Project &#8599;</a>
+        <a href="https://chenyizhi123.github.io/zeta0-project/" target="_blank" rel="noopener noreferrer">&zeta;<sub>0</sub> Project &#8599;</a>
         <a href="#top">Back to top &#8593;</a>
       </div>
     </div>
@@ -904,7 +911,7 @@
     <label class="command-search">
       <span class="sr-only">Search sections and publications</span>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="search" placeholder="Type ζ₀, GeoAlign, Unitree G1, Contact…" autocomplete="off" />
+      <input type="search" placeholder="Type Zeta0, GeoAlign, Unitree G1, Contact…" autocomplete="off" />
     </label>
     <div class="command-results"></div>
     <p class="command-empty" role="status" hidden>No matching destination.</p>

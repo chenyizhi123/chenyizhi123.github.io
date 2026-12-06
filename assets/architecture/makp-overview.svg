@@ -1,57 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" font-family="Arial, sans-serif">
-  <rect width="1280" height="420" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
   <defs>
-    <marker id="arrow-default" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
-      <polygon points="0 0, 8 4, 0 8" fill="#555555"/>
+    <marker id="mk-arrow" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L8,4.5 L1,8" fill="none" stroke="#8C5E34" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
-    <marker id="arrow-c0" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
-      <polygon points="0 0, 8 4, 0 8" fill="#2563EB"/>
-    </marker>
-    <marker id="arrow-c1" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
-      <polygon points="0 0, 8 4, 0 8" fill="#10B981"/>
-    </marker>
-    <marker id="arrow-c2" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
-      <polygon points="0 0, 8 4, 0 8" fill="#7C3AED"/>
-    </marker>
-    <marker id="arrow-c3" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
-      <polygon points="0 0, 8 4, 0 8" fill="#EA580C"/>
-    </marker>
-    <marker id="arrow-c4" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
-      <polygon points="0 0, 8 4, 0 8" fill="#C62828"/>
-    </marker>
-    <marker id="arrow-c5" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
-      <polygon points="0 0, 8 4, 0 8" fill="#0D47A1"/>
-    </marker>
-    <marker id="arrow-c6" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
-      <polygon points="0 0, 8 4, 0 8" fill="#1B5E20"/>
-    </marker>
-    <marker id="arrow-c7" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
-      <polygon points="0 0, 8 4, 0 8" fill="#4A148C"/>
-    </marker>
-    <marker id="arrow-c8" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
-      <polygon points="0 0, 8 4, 0 8" fill="#BF360C"/>
-    </marker>
-    <marker id="arrow-c9" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth">
-      <polygon points="0 0, 8 4, 0 8" fill="#37474F"/>
-    </marker>
+    <pattern id="mk-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#DED7CB"/>
+    </pattern>
   </defs>
-  <path d="M 285.0,185.0 L 345.0,185.0" stroke="#8A85A4" stroke-width="2" fill="none" marker-end="url(#arrow-default)"/>
-  <path d="M 615.0,185.0 L 675.0,185.0" stroke="#8A85A4" stroke-width="2" fill="none" marker-end="url(#arrow-default)"/>
-  <path d="M 945.0,185.0 L 1000.0,185.0" stroke="#8A85A4" stroke-width="2" fill="none" marker-end="url(#arrow-default)"/>
-  <rect x="45.0" y="127.0" width="240.0" height="116.0" fill="#F3F3F8" stroke="#D8D9E4" stroke-width="2" rx="8"/>
-  <text x="165.0" y="180.8" font-size="21" fill="#303445" text-anchor="middle" font-weight="bold">Diffusion model</text>
-  <text x="165.0" y="203.8" font-size="21" fill="#303445" text-anchor="middle" font-weight="bold">Diverse kick motions</text>
-  <rect x="345.0" y="127.0" width="270.0" height="116.0" fill="#F0EDF8" stroke="#C7C0DE" stroke-width="2" rx="8"/>
-  <text x="480.0" y="180.8" font-size="21" fill="#494274" text-anchor="middle" font-weight="bold">1 · Stable tracking</text>
-  <text x="480.0" y="203.8" font-size="21" fill="#494274" text-anchor="middle" font-weight="bold">Single-leg balance</text>
-  <rect x="675.0" y="127.0" width="270.0" height="116.0" fill="#EEF2F9" stroke="#BFCBE0" stroke-width="2" rx="8"/>
-  <text x="810.0" y="180.8" font-size="21" fill="#3D5474" text-anchor="middle" font-weight="bold">2 · Kicking skill</text>
-  <text x="810.0" y="203.8" font-size="21" fill="#3D5474" text-anchor="middle" font-weight="bold">Improve execution</text>
-  <rect x="1000.0" y="127.0" width="260.0" height="116.0" fill="#514A85" stroke="#514A85" stroke-width="2" rx="8"/>
-  <text x="1130.0" y="180.8" font-size="21" fill="#FFFFFF" text-anchor="middle" font-weight="bold">3 · Multi-critic</text>
-  <text x="1130.0" y="203.8" font-size="21" fill="#FFFFFF" text-anchor="middle" font-weight="bold">Curriculum training</text>
-  <text x="45.0" y="45.0" font-size="26" fill="#292C39" text-anchor="start">MAKP · Method overview</text>
-  <text x="640.0" y="310.0" font-size="22" fill="#514A85" text-anchor="middle">Balance kick precision, motion fidelity and stability</text>
-  <text x="640.0" y="351.0" font-size="18" fill="#545B6D" text-anchor="middle">Real-world validation on Booster T1</text>
-  <text x="640.0" y="398.0" font-size="16" fill="#6B7082" text-anchor="middle">Redrawn from the official ICRA 2026 abstract · not the original paper figure</text>
+
+  <!-- Warm Monograph Paper Canvas -->
+  <rect width="1280" height="540" fill="#F8F5EF"/>
+  <rect x="28" y="24" width="1224" height="492" rx="18" fill="url(#mk-dots)" stroke="#E4DDD0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="56" y="48" width="112" height="24" rx="6" fill="#F3ECE1" stroke="#DFCBB2" stroke-width="1"/>
+  <text x="112" y="64" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" font-size="11" font-weight="600" letter-spacing="0.08em" fill="#8C5E34" text-anchor="middle">ICRA 2026</text>
+  <text x="182" y="66" font-family="Georgia, 'Source Serif 4', serif" font-size="23" font-weight="600" fill="#171615">MAKP · Multi-Mode Accurate Kicking Policy</text>
+  <text x="1220" y="65" font-size="12.5" fill="#757068" text-anchor="end">Method summary redrawn from official abstract</text>
+
+  <!-- Connectors -->
+  <path d="M 326 248 L 366 248" stroke="#8C5E34" stroke-width="2" fill="none" marker-end="url(#mk-arrow)"/>
+  <path d="M 624 248 L 664 248" stroke="#8C5E34" stroke-width="2" fill="none" marker-end="url(#mk-arrow)"/>
+  <path d="M 922 248 L 962 248" stroke="#8C5E34" stroke-width="2" fill="none" marker-end="url(#mk-arrow)"/>
+
+  <!-- Stage 0: Diffusion Motion Generator -->
+  <g>
+    <rect x="56" y="114" width="270" height="268" rx="14" fill="#FCFBF8" stroke="#D8D0C2" stroke-width="1.5"/>
+    <rect x="76" y="134" width="88" height="22" rx="5" fill="#EFEBE2"/>
+    <text x="120" y="149" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#5C5850" text-anchor="middle">MOTION PRIOR</text>
+    <text x="76" y="186" font-family="Georgia, 'Source Serif 4', serif" font-size="20" font-weight="600" fill="#171615">Diffusion Motion</text>
+    <text x="76" y="211" font-family="Georgia, 'Source Serif 4', serif" font-size="20" font-weight="600" fill="#171615">Generator</text>
+    <line x1="76" y1="230" x2="306" y2="230" stroke="#EBE6DC" stroke-width="1"/>
+    <text x="76" y="258" font-size="13.5" fill="#4A4741">Synthesizes diverse, natural</text>
+    <text x="76" y="279" font-size="13.5" fill="#4A4741">multi-mode kicking trajectories</text>
+    <text x="76" y="300" font-size="13.5" fill="#4A4741">as whole-body reference skills.</text>
+    <rect x="76" y="326" width="230" height="34" rx="8" fill="#F5F1E9" stroke="#E4DDD0"/>
+    <text x="191" y="347" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="11.5" font-weight="500" fill="#6D665C" text-anchor="middle">Diverse Kick Modes · Prior</text>
+  </g>
+
+  <!-- Stage 1: Stable Tracking -->
+  <g>
+    <rect x="370" y="114" width="254" height="268" rx="14" fill="#FCFBF8" stroke="#DFCBB2" stroke-width="1.5"/>
+    <rect x="390" y="134" width="76" height="22" rx="5" fill="#F7F1E8" stroke="#E4D2BC"/>
+    <text x="428" y="149" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#8C5E34" text-anchor="middle">STAGE 01</text>
+    <text x="390" y="186" font-family="Georgia, 'Source Serif 4', serif" font-size="20" font-weight="600" fill="#171615">Motion Tracking</text>
+    <text x="390" y="211" font-family="Georgia, 'Source Serif 4', serif" font-size="20" font-weight="600" fill="#171615">&amp; Single-Leg Balance</text>
+    <line x1="390" y1="230" x2="604" y2="230" stroke="#EBE6DC" stroke-width="1"/>
+    <text x="390" y="258" font-size="13.5" fill="#4A4741">Establishes high-fidelity</text>
+    <text x="390" y="279" font-size="13.5" fill="#4A4741">reference tracking and dynamic</text>
+    <text x="390" y="300" font-size="13.5" fill="#4A4741">stance stability during swing.</text>
+    <rect x="390" y="326" width="214" height="34" rx="8" fill="#F7F1E8" stroke="#E4D2BC"/>
+    <text x="497" y="347" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="11.5" font-weight="500" fill="#8C5E34" text-anchor="middle">Posture &amp; Stance Stability</text>
+  </g>
+
+  <!-- Stage 2: Kick Skill Refinement -->
+  <g>
+    <rect x="668" y="114" width="254" height="268" rx="14" fill="#FCFBF8" stroke="#DFCBB2" stroke-width="1.5"/>
+    <rect x="688" y="134" width="76" height="22" rx="5" fill="#F7F1E8" stroke="#E4D2BC"/>
+    <text x="726" y="149" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#8C5E34" text-anchor="middle">STAGE 02</text>
+    <text x="688" y="186" font-family="Georgia, 'Source Serif 4', serif" font-size="20" font-weight="600" fill="#171615">Accurate Ball</text>
+    <text x="688" y="211" font-family="Georgia, 'Source Serif 4', serif" font-size="20" font-weight="600" fill="#171615">Kicking Execution</text>
+    <line x1="688" y1="230" x2="902" y2="230" stroke="#EBE6DC" stroke-width="1"/>
+    <text x="688" y="258" font-size="13.5" fill="#4A4741">Introduces ball-contact and</text>
+    <text x="688" y="279" font-size="13.5" fill="#4A4741">target-placement objectives</text>
+    <text x="688" y="300" font-size="13.5" fill="#4A4741">across varied kick targets.</text>
+    <rect x="688" y="326" width="214" height="34" rx="8" fill="#F7F1E8" stroke="#E4D2BC"/>
+    <text x="795" y="347" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="11.5" font-weight="500" fill="#8C5E34" text-anchor="middle">Target Velocity &amp; Precision</text>
+  </g>
+
+  <!-- Stage 3: Multi-Critic Curriculum & Real Deployment -->
+  <g>
+    <rect x="966" y="114" width="258" height="268" rx="14" fill="#1A1917" stroke="#1A1917" stroke-width="1.5"/>
+    <rect x="986" y="134" width="112" height="22" rx="5" fill="#2D2A26" stroke="#474139"/>
+    <text x="1042" y="149" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#D9B082" text-anchor="middle">STAGE 03 · REAL</text>
+    <text x="986" y="186" font-family="Georgia, 'Source Serif 4', serif" font-size="20" font-weight="600" fill="#FAF8F5">Multi-Critic</text>
+    <text x="986" y="211" font-family="Georgia, 'Source Serif 4', serif" font-size="20" font-weight="600" fill="#FAF8F5">Curriculum Policy</text>
+    <line x1="986" y1="230" x2="1204" y2="230" stroke="#33302C" stroke-width="1"/>
+    <text x="986" y="258" font-size="13.5" fill="#D6D1C7">Decoupled critics jointly</text>
+    <text x="986" y="279" font-size="13.5" fill="#D6D1C7">reconcile kick precision, motion</text>
+    <text x="986" y="300" font-size="13.5" fill="#D6D1C7">fidelity, and recovery balance.</text>
+    <rect x="986" y="326" width="218" height="34" rx="8" fill="#2A2723" stroke="#594633"/>
+    <text x="1095" y="347" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="11.5" font-weight="600" fill="#E6C399" text-anchor="middle">Validated on Booster T1</text>
+  </g>
+
+  <!-- Bottom Summary Strip -->
+  <rect x="56" y="414" width="1168" height="72" rx="12" fill="#F2EDE3" stroke="#E2DACB" stroke-width="1"/>
+  <circle cx="84" cy="450" r="5" fill="#8C5E34"/>
+  <text x="102" y="445" font-size="14" font-weight="600" fill="#171615">Staged Multi-Critic Reinforcement Learning</text>
+  <text x="102" y="466" font-size="13" fill="#5C5850">Resolves conflicting rewards between forceful ball striking and whole-body humanoid balance in physical Booster T1 experiments.</text>
+  <text x="1200" y="455" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="11.5" font-weight="600" fill="#8C5E34" text-anchor="end">Sim-to-Real · Humanoid Soccer</text>
 </svg>
