@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=21" />
-  <script src="script.js?v=21" defer></script>
+  <script src="script.js?v=22" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -116,8 +116,8 @@
           </div>
 
           <div class="rail-stats" aria-label="Publication summary">
-            <div><strong>11</strong> papers &middot; <strong>3</strong> first author</div>
-            <div>CoRL &middot; AAAI &middot; ICRA &middot; RA-L &middot; Robotica</div>
+            <div><strong>12</strong> papers &middot; <strong>3</strong> first author</div>
+            <div>ICLR &middot; CoRL &middot; AAAI &middot; ICRA &middot; RA-L &middot; Robotica</div>
           </div>
         </aside>
 
@@ -139,6 +139,13 @@
             </div>
 
             <ol class="timeline">
+              <li class="timeline-item is-new">
+                <div class="tl-date"><time datetime="2026-12-17">Dec 2026</time></div>
+                <div class="tl-dot dot-accent"></div>
+                <div class="tl-body">
+                  Two papers &mdash; <a href="#tamgen"><strong>TAMGen</strong></a> and <a href="#bejepa"><strong>BeJEPA</strong></a> &mdash; accepted to <em>ICLR 2027</em>.
+                </div>
+              </li>
               <li class="timeline-item is-new">
                 <div class="tl-date"><time datetime="2026-12-01">Dec 2026</time></div>
                 <div class="tl-dot dot-accent"></div>
@@ -203,12 +210,12 @@
         <!-- Minimalist Single-Line Topic Filter -->
         <div class="topic-bar" id="publicationExplorer" role="group" aria-label="Filter publications by topic">
           <div class="topic-pills">
-            <button type="button" class="pill-btn active" data-topic-filter="all" aria-pressed="true">All (11)</button>
+            <button type="button" class="pill-btn active" data-topic-filter="all" aria-pressed="true">All (12)</button>
             <button type="button" class="pill-btn" data-topic-filter="vla" aria-pressed="false">WAM &amp; VLA</button>
             <button type="button" class="pill-btn" data-topic-filter="locomotion" aria-pressed="false">Locomotion &amp; Control</button>
             <button type="button" class="pill-btn" data-topic-filter="rl" aria-pressed="false">RL &amp; Systems</button>
           </div>
-          <span class="filter-summary" id="filterSummary" role="status" aria-live="polite">11 publications</span>
+          <span class="filter-summary" id="filterSummary" role="status" aria-live="polite">12 publications</span>
         </div>
 
         <!-- GROUP 1: FIRST-AUTHOR FLAGSHIP WORK -->
@@ -346,10 +353,63 @@
         <!-- GROUP 2: CO-AUTHORED RESEARCH (COMPACT ACADEMIC LIST) -->
         <div class="group-bar coauthor-bar">
           <h3>Co-Authored Research</h3>
-          <span class="group-count">8 papers</span>
+          <span class="group-count">9 papers</span>
         </div>
 
         <div class="coauthor-list">
+          <!-- BeJEPA -->
+          <article class="pub-card pub-row" id="bejepa" data-topics="vla locomotion rl" data-status="accepted" data-keywords="Unitree G1 humanoid behavior world model JEPA unsupervised reinforcement learning dynamic successor predictor MPC world-anchored control ICLR 2027 2610.23127">
+            <div class="row-media">
+              <a class="media-pane active media-diagram" href="assets/architecture/clean/bejepa.png" data-orig="assets/architecture/bejepa.png" data-figure data-caption="BeJEPA — goal-conditioned humanoid Behavior World Model" aria-label="Enlarge BeJEPA overview diagram">
+                <img src="assets/architecture/clean/bejepa.png" width="1781" height="773" alt="BeJEPA goal-conditioned humanoid Behavior World Model diagram" loading="lazy" />
+                <span class="zoom-chip zoom-chip-xs" aria-hidden="true">Zoom &#8599;</span>
+              </a>
+            </div>
+            <div class="row-body">
+              <div class="row-meta">
+                <span class="venue-pill venue-accepted">ICLR 2027</span>
+                <span class="role-pill">Co-author</span>
+              </div>
+              <h4 class="row-title">
+                <a href="https://arxiv.org/abs/2610.23127" target="_blank" rel="noopener noreferrer">
+                  <strong>BeJEPA:</strong> A Goal-Conditioned Humanoid Behavior World Model via Unsupervised RL
+                </a>
+              </h4>
+              <p class="row-desc">Joint-embedding behavior world model pairing dynamic and successor predictors for world-anchored whole-body control on Unitree G1.</p>
+              <div class="row-links">
+                <a class="plink plink-sm plink-accent" href="https://ylyem9x.github.io/BeJEPA-project/" target="_blank" rel="noopener noreferrer">Project &#8599;</a>
+                <a class="plink plink-sm" href="https://arxiv.org/abs/2610.23127" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>
+                <a class="plink plink-sm" href="https://github.com/ylyem9x/BeJEPA-project" target="_blank" rel="noopener noreferrer">Code &#8599;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- TAMGen -->
+          <article class="pub-card pub-row" id="tamgen" data-topics="locomotion rl" data-status="accepted" data-keywords="TAMGen Unitree G1 time-aware motion generation flow matching goal-conditioned humanoid control MCE ICLR 2027">
+            <div class="row-media">
+              <a class="media-pane active media-diagram" href="assets/architecture/tamgen-overview.svg" data-figure data-caption="TAMGen — method summary redrawn from the official ICLR 2027 abstract" aria-label="Enlarge TAMGen method summary">
+                <img src="assets/architecture/tamgen-overview.svg" width="1280" height="540" alt="TAMGen time-aware humanoid motion generation overview" loading="lazy" />
+                <span class="zoom-chip zoom-chip-xs" aria-hidden="true">Zoom &#8599;</span>
+              </a>
+            </div>
+            <div class="row-body">
+              <div class="row-meta">
+                <span class="venue-pill venue-accepted">ICLR 2027</span>
+                <span class="role-pill">Co-author</span>
+              </div>
+              <h4 class="row-title">
+                <a href="https://openreview.net/forum?id=JthSLrEkea" target="_blank" rel="noopener noreferrer">
+                  <strong>TAMGen:</strong> Time-Aware Motion Generation for Goal-Conditioned Humanoid Control
+                </a>
+              </h4>
+              <p class="row-desc">Time-conditioned flow matching and a learned motion compatibility evaluator synthesize duration-consistent whole-body motions for agile goal-conditioned tracking on Unitree G1.</p>
+              <div class="row-links">
+                <a class="plink plink-sm" href="https://openreview.net/forum?id=JthSLrEkea" target="_blank" rel="noopener noreferrer">OpenReview &#8599;</a>
+                <a class="plink plink-sm" href="https://openreview.net/pdf?id=JthSLrEkea" target="_blank" rel="noopener noreferrer">PDF &#8599;</a>
+              </div>
+            </div>
+          </article>
+
           <!-- UniLab -->
           <article class="pub-card pub-row" id="unilab" data-topics="rl" data-status="accepted" data-keywords="CPU GPU simulation training infrastructure CoRL">
             <div class="row-media" data-media-switcher>
@@ -435,33 +495,6 @@
               <div class="row-links">
                 <a class="plink plink-sm" href="https://arxiv.org/abs/2607.25541" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>
                 <a class="plink plink-sm" href="https://github.com/ylyem9x/P3_Open" target="_blank" rel="noopener noreferrer">Code &#8599;</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- BeJEPA -->
-          <article class="pub-card pub-row" id="bejepa" data-topics="vla locomotion rl" data-status="review" data-keywords="Unitree G1 humanoid behavior world model JEPA unsupervised reinforcement learning dynamic successor predictor MPC world-anchored control 2610.23127">
-            <div class="row-media">
-              <a class="media-pane active media-diagram" href="assets/architecture/clean/bejepa.png" data-orig="assets/architecture/bejepa.png" data-figure data-caption="BeJEPA — goal-conditioned humanoid Behavior World Model" aria-label="Enlarge BeJEPA overview diagram">
-                <img src="assets/architecture/clean/bejepa.png" width="1781" height="773" alt="BeJEPA goal-conditioned humanoid Behavior World Model diagram" loading="lazy" />
-                <span class="zoom-chip zoom-chip-xs" aria-hidden="true">Zoom &#8599;</span>
-              </a>
-            </div>
-            <div class="row-body">
-              <div class="row-meta">
-                <span class="venue-pill venue-preprint">arXiv &middot; 2610.23127</span>
-                <span class="role-pill">Co-author</span>
-              </div>
-              <h4 class="row-title">
-                <a href="https://arxiv.org/abs/2610.23127" target="_blank" rel="noopener noreferrer">
-                  <strong>BeJEPA:</strong> A Goal-Conditioned Humanoid Behavior World Model via Unsupervised RL
-                </a>
-              </h4>
-              <p class="row-desc">Joint-embedding behavior world model pairing dynamic and successor predictors for world-anchored whole-body control on Unitree G1.</p>
-              <div class="row-links">
-                <a class="plink plink-sm plink-accent" href="https://ylyem9x.github.io/BeJEPA-project/" target="_blank" rel="noopener noreferrer">Project &#8599;</a>
-                <a class="plink plink-sm" href="https://arxiv.org/abs/2610.23127" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>
-                <a class="plink plink-sm" href="https://github.com/ylyem9x/BeJEPA-project" target="_blank" rel="noopener noreferrer">Code &#8599;</a>
               </div>
             </div>
           </article>

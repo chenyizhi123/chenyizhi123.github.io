@@ -12,6 +12,7 @@
     glad: 'GLAD',
     p3: 'P³',
     bejepa: 'BeJEPA',
+    tamgen: 'TAMGen',
     partigen: 'PartiGen',
     a2cf: 'A2CF',
     daac: 'DAAC',
@@ -56,7 +57,7 @@
     if (paper && card.id !== 'zeta0' && link.matches('.pub-title a, .pub-links a, .row-title a, .row-links a')) {
       const kind = link.classList.contains('plink-accent') ? '项目页'
         : hostname === 'github.com' ? '代码'
-        : hostname === 'arxiv.org' || hostname === 'doi.org' ? '论文'
+        : hostname === 'arxiv.org' || hostname === 'doi.org' || hostname === 'openreview.net' ? '论文'
         : '相关链接';
       return trackHomeAction(`点击 · ${paper} ${kind}`, 'homepage_publication_link', { paper, kind });
     }

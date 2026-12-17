@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="tg-arrow" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L8,4.5 L1,8" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <pattern id="tg-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#E2E8F0"/>
+    </pattern>
+  </defs>
+
+  <!-- Pure White Academic Canvas -->
+  <rect width="1280" height="540" fill="#FFFFFF"/>
+  <rect x="24" y="20" width="1232" height="500" rx="18" fill="url(#tg-dots)" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="56" y="46" width="112" height="24" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="112" y="62" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" font-size="11" font-weight="600" letter-spacing="0.08em" fill="#1D4ED8" text-anchor="middle">ICLR 2027</text>
+  <text x="182" y="64" font-family="Georgia, 'Source Serif 4', serif" font-size="22.5" font-weight="600" fill="#0F172A">TAMGen · Time-Aware Goal-Conditioned Motion Generation</text>
+  <text x="1220" y="63" font-size="12.5" fill="#64748B" text-anchor="end">Method summary redrawn from official abstract</text>
+
+  <!-- Connectors -->
+  <path d="M 314 248 L 354 248" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#tg-arrow)"/>
+  <path d="M 622 248 L 662 248" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#tg-arrow)"/>
+  <path d="M 926 248 L 966 248" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#tg-arrow)"/>
+
+  <!-- Stage 0: Spatial Goal & Time Budget -->
+  <g>
+    <rect x="56" y="114" width="258" height="268" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="76" y="134" width="112" height="22" rx="5" fill="#F1F5F9"/>
+    <text x="132" y="149" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">TASK CONDITION</text>
+    <text x="76" y="186" font-family="Georgia, 'Source Serif 4', serif" font-size="20" font-weight="600" fill="#0F172A">Spatial Goals &amp;</text>
+    <text x="76" y="211" font-family="Georgia, 'Source Serif 4', serif" font-size="20" font-weight="600" fill="#0F172A">Time Budgets</text>
+    <line x1="76" y1="230" x2="294" y2="230" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="76" y="258" font-size="13.5" fill="#334155">Couples 3D root / hand targets</text>
+    <text x="76" y="279" font-size="13.5" fill="#334155">with explicit or unspecified</text>
+    <text x="76" y="300" font-size="13.5" fill="#334155">execution horizons T.</text>
+    <rect x="76" y="326" width="218" height="34" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="185" y="347" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="11.5" font-weight="500" fill="#475569" text-anchor="middle">Goal Pose · Duration T</text>
+  </g>
+
+  <!-- Stage 1: Time-Aware Flow-Matching Generator -->
+  <g>
+    <rect x="358" y="114" width="264" height="268" rx="14" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
+    <rect x="378" y="134" width="116" height="22" rx="5" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="436" y="149" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#1D4ED8" text-anchor="middle">FLOW MATCHING</text>
+    <text x="378" y="186" font-family="Georgia, 'Source Serif 4', serif" font-size="20" font-weight="600" fill="#0F172A">Time-Aware</text>
+    <text x="378" y="211" font-family="Georgia, 'Source Serif 4', serif" font-size="20" font-weight="600" fill="#0F172A">Root-Pose Generator</text>
+    <line x1="378" y1="230" x2="602" y2="230" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="378" y="258" font-size="13.5" fill="#334155">Structurally adapts whole-body</text>
+    <text x="378" y="279" font-size="13.5" fill="#334155">postures &amp; contact sequences</text>
+    <text x="378" y="300" font-size="13.5" fill="#334155">instead of naive speed scaling.</text>
+    <rect x="378" y="326" width="224" height="34" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="490" y="347" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="11.5" font-weight="500" fill="#1D4ED8" text-anchor="middle">Adaptive Gait &amp; Contacts</text>
+  </g>
+
+  <!-- Stage 2: Motion Compatibility Evaluator (MCE) -->
+  <g>
+    <rect x="666" y="114" width="260" height="268" rx="14" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
+    <rect x="686" y="134" width="114" height="22" rx="5" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="743" y="149" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#1D4ED8" text-anchor="middle">MCE EVALUATOR</text>
+    <text x="686" y="186" font-family="Georgia, 'Source Serif 4', serif" font-size="20" font-weight="600" fill="#0F172A">Motion Compatibility</text>
+    <text x="686" y="211" font-family="Georgia, 'Source Serif 4', serif" font-size="20" font-weight="600" fill="#0F172A">Evaluator (MCE)</text>
+    <line x1="686" y1="230" x2="906" y2="230" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="686" y="258" font-size="13.5" fill="#334155">Scores candidate rollouts for</text>
+    <text x="686" y="279" font-size="13.5" fill="#334155">goal accuracy &amp; feasibility, or</text>
+    <text x="686" y="300" font-size="13.5" fill="#334155">selects optimal duration T*.</text>
+    <rect x="686" y="326" width="220" height="34" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="796" y="347" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="11.5" font-weight="500" fill="#1D4ED8" text-anchor="middle">Candidate &amp; Duration Ranking</text>
+  </g>
+
+  <!-- Stage 3: Whole-Body Humanoid Control -->
+  <g>
+    <rect x="970" y="114" width="254" height="268" rx="14" fill="#0F172A" stroke="#0F172A" stroke-width="1.5"/>
+    <rect x="990" y="134" width="114" height="22" rx="5" fill="#1E293B" stroke="#334155"/>
+    <text x="1047" y="149" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#93C5FD" text-anchor="middle">REAL DEPLOYMENT</text>
+    <text x="990" y="186" font-family="Georgia, 'Source Serif 4', serif" font-size="20" font-weight="600" fill="#FFFFFF">Goal-Conditioned</text>
+    <text x="990" y="211" font-family="Georgia, 'Source Serif 4', serif" font-size="20" font-weight="600" fill="#FFFFFF">Humanoid Control</text>
+    <line x1="990" y1="230" x2="1204" y2="230" stroke="#1E293B" stroke-width="1"/>
+    <text x="990" y="258" font-size="13.5" fill="#CBD5E1">Tracks dynamically changing</text>
+    <text x="990" y="279" font-size="13.5" fill="#CBD5E1">root &amp; hand goals in real time</text>
+    <text x="990" y="300" font-size="13.5" fill="#CBD5E1">with disturbance recovery.</text>
+    <rect x="990" y="326" width="214" height="34" rx="8" fill="#1E293B" stroke="#3B82F6"/>
+    <text x="1097" y="347" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="11.5" font-weight="600" fill="#BFDBFE" text-anchor="middle">Validated on Unitree G1</text>
+  </g>
+
+  <!-- Bottom Summary Strip -->
+  <rect x="56" y="414" width="1168" height="72" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <circle cx="84" cy="450" r="5" fill="#1D4ED8"/>
+  <text x="102" y="445" font-size="14" font-weight="600" fill="#0F172A">Duration-Consistent Whole-Body Motion Synthesis</text>
+  <text x="102" y="466" font-size="13" fill="#475569">Substantially lowers root endpoint error and foot-sliding on LAFAN &amp; BoneSeed while enabling agile real-world humanoid tracking.</text>
+  <text x="1200" y="455" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="11.5" font-weight="600" fill="#1D4ED8" text-anchor="end">Sim-to-Real · Humanoid Motion</text>
+</svg>

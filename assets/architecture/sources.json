@@ -184,5 +184,19 @@
     "type": "method_architecture",
     "visually_verified": true,
     "license_name": "arXiv perpetual non-exclusive license"
+  },
+  {
+    "paper": "tamgen",
+    "title": "TAMGen: Time-Aware Motion Generation for Goal-Conditioned Humanoid Control",
+    "file": "assets/architecture/tamgen-overview.svg",
+    "type": "original_abstract_based_method_summary",
+    "status": "available_redrawn_summary",
+    "paper_url": "https://openreview.net/forum?id=JthSLrEkea",
+    "source_url": "https://openreview.net/forum?id=JthSLrEkea",
+    "caption": "Original method-summary diagram based only on the official ICLR 2027 abstract; not a figure reproduced from the paper. Time-conditioned root-pose flow matching, Motion Compatibility Evaluator (MCE), and Unitree G1 goal-conditioned validation.",
+    "width": 1280,
+    "height": 540,
+    "license_name": "Original site artwork; source abstract attributed.",
+    "visually_verified": true
   }
 ]

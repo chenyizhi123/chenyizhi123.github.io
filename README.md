@@ -19,7 +19,8 @@ No video playback, scroll reveals, external fonts, analytics, or tracking. Diagr
 - HierKick — Robotica, accepted; first author. No issue, volume, DOI, or publication date is inferred.
 - UniLab — CoRL 2026, accepted; co-author.
 - P³ — AAAI 2027 (AAAI-27 Main Technical Track), accepted (at least poster; oral presentation still under consideration); co-author (confirmed by author on December 1, 2026).
-- BeJEPA — arXiv:2610.23127, preprint; co-author.
+- BeJEPA — ICLR 2027, accepted (arXiv:2610.23127); co-author (confirmed by author on December 17, 2026).
+- TAMGen — ICLR 2027, accepted (OpenReview: JthSLrEkea); co-author (confirmed by author on December 17, 2026).
 - PartiGen — arXiv:2610.13373, preprint; co-author.
 - GLAD — RA-L, accepted; co-author (confirmed by author on October 5, 2026).
 - A2CF, DAAC, MAKP — ICRA 2026; co-author.
